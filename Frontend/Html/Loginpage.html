@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../CSS/Loginpage.css">
+    <link rel="stylesheet" href="../CSS/shared-pages.css">
+</head>
+<body>
+
+    <!-- side bar -->
+     <div id="sidebar" class="sidebar">
+        <a href="#" onclick="selectRole('admin')">👨‍💼Admin</a>
+        <a href="#" onclick="selectRole('doctor')">🩺Doctor</a>
+        <a href="#" onclick="selectRole('patient')">🧑‍⚕️Patient</a>
+        <a href="#" onclick="selectRole('medical')">💊Medical</a>
+        <a href="#" onclick="selectRole('billing')">💳Billing</a>
+    </div>
+
+    <!-- nav -->
+     <nav>
+
+
+    
+
+      
+        <div id="part1">
+            <div class="logo-container">
+                <div class="hamburger" onclick="toggleMenu()">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <img src="../Gemini_Generated_Image_cjxk9acjxk9acjxk.png" alt="logo">
+            </div>
+            <div class="scrollbar-container">
+                <div class="scrollbar"></div>
+            </div>
+        </div>
+        <div id="part2">
+            <div class="brand-container">
+  <svg class="ecg-line" viewBox="0 0 500 100" preserveAspectRatio="none">
+    <polyline
+      points="0,50 40,50 60,20 80,80 100,50 160,50 180,20 200,80 220,50 280,50 300,20 320,80 340,50 400,50 420,20 440,80 460,50 500,50"
+      />
+      
+    <!-- ECG Path -->
+    <path
+      id="ecgPath"
+      d="M0 50 L40 50 L60 20 L80 80 L100 50 
+         L160 50 L180 20 L200 80 L220 50 
+         L280 50 L300 20 L320 80 L340 50 
+         L400 50 L420 20 L440 80 L460 50 L500 50"
+      />
+
+    <!-- Moving Dot -->
+    <circle r="5" fill="white">
+      <animateMotion
+        dur="8s"
+        repeatCount="indefinite"
+        rotate="auto">
+        <mpath href="#ecgPath" />
+      </animateMotion>
+    </circle>
+  </svg>
+
+  <span class="brand-text">Abhaya Hospital</span>
+</div>
+
+        </div>
+       
+        <div id="part3">
+          
+            <div class="nav-item">
+  <a href="#">Home</a>
+  <div class="hover-panel">
+    <h3 style="color: rgb(16, 158, 215);" >Welcome</h3>
+    <h3 style="color: red;">🏥 Abhaya Hospital</h3>
+    <p style="color: rgb(75, 125, 0);">👉 “Caring for Life. Healing with Technology.”</p>
+    <ul>
+      <li>🚨 24/7 Emergency</li>
+      <li>🧑‍⚕️ Experienced Doctors</li>
+      <li>🧪 Advanced Equipments</li>
+      <li>20+ Doctors</li>
+      <li>5000+ patients</li>
+      <li>10+Departments</li>
+    </ul>
+  </div>
+</div>
+
+            <div class="nav-item">
+  <a href="#">About us</a>
+  <div class="hover-panel">
+    <h3 style="font-size: 27px;color: rgb(28, 178, 237);">About Abhaya Hospital</h3>
+    
+    <ul style="line-height: 16px; font-size: 21px;margin-left: 20px;">
+      <li>📅 Established in 2002</li>
+      <li>🏥 Multi-specialty hospital</li>
+      <li>💡 Use of modern medical technology</li>
+      <li>🤝 Patient-centric healthcare approach</li>
+    </ul>
+
+    <h3 style="color: red;font-size: 27px;">🎯 Mission & Vision</h3>
+    <ul style="line-height: 16px; font-size: 21px;margin-left: 20px;">
+      <li>🎯 Mission: Patient-first healthcare</li>
+      <li>🌍 Vision: Affordable & advanced treatment for all</li>
+    </ul>
+
+ <h3 style="color: red;font-size: 27px;">🏗️ Infrastructure</h3>
+    <ul style="line-height: 16px; font-size: 21px;margin-left: 20px;">
+      <li>🚑 ICU facilities</li>
+      <li>🏥 Operation Theatres</li>
+      <li>🧪 Diagnostic Laboratories</li>
+    </ul>
+    
+  <h3 style="color: red;font-size: 27px;">🧑‍⚕️ Management / Doctors</h3>
+    <ul style="line-height: 16px; font-size: 21px;margin-left: 20px;">
+      <li>👨‍⚕️ Highly qualified doctors</li>
+      <li>📚 Specialization details</li>
+      <li>⏳ 10+ years of experience</li>
+    </ul>
+
+  </div>
+</div>
+
+<div class="nav-item">
+  <a href="#">Services</a>
+  <div class="hover-panel">
+    <h4 style="color: rgb(18, 167, 226);">Core Services:</h4>
+    <ul style="margin-left: 25px; line-height: 25px;">
+    <li> 🩺 General Medicine – Complete primary healthcare</li> 
+    <li>❤️ Cardiology – Advanced heart care with modern tools</li>
+    <li>🦴 Orthopedics – Bone & joint treatments</li>
+    <li>👶 Pediatrics – Child healthcare services</li>
+    <li>🤰 Gynecology – Women’s health & maternity care</li>
+    <li>🧠 Neurology – Brain & nervous system care</li>
+    <li>🚨 Emergency Care – 24×7 emergency services</li>
+    <li>🧪 Diagnostic Services–Accurate lab & imaging tests</li>
+    </ul>
+  </div>
+</div>
+
+<div class="nav-item">
+  <a href="#">Appointments</a>
+  <div class="hover-panel">
+    <h4>Appointments</h4>
+    <p>Appointment Dashboard 📊</p>
+    <ul>
+       <li>📅 Total Appointments</li>
+      <li>⏳ Pending Appointments</li>
+      <li>✅ Confirmed Appointments</li>
+      <li>❌ Cancelled Appointments</li>
+      <li>🩺 Today’s Appointments</li>
+      <li></li>
+      <li></li>
+    </ul>
+  </div>
+</div>
+
+             <div id="emergency-btn">
+<a href="#" onclick="callHospital()">
+  <i class="fa-solid fa-phone"></i>
+</a>
+
+<!-- <a href=""><i class="fa-solid fa-phone"></i></a> -->
+             </div>
+            
+        </div>
+        
+        </nav>
+
+
+    <div id="background">
+        <img src="https://imgs.search.brave.com/21AE0GwlGej3Uj4nrfGh4SfegtSWCj8O5qll_sLUg98/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTI5/ODM3NTgwOS9waG90/by9lbXB0eS1sdXh1/cnktbW9kZXJuLWhv/c3BpdGFsLXJvb20u/anBnP3M9NjEyeDYx/MiZ3PTAmaz0yMCZj/PUNPSllOSWlHdktm/Z2lOSVRkRTJJWm1I/bzMxdHpVZXdLNjRq/d3V2OGdsZ0E9" alt="">
+   
+   <div id="mainloginbox">
+    <img src="../realdoctorimg.png" alt="">
+
+    <div id="loginsection">
+        <h2>Login <span id="roleBadge" class="role-badge"></span></h2>
+        <form id="loginForm" action="">
+            <input type="hidden" id="selectedRole" name="role">
+            <label for="username">Username</label><br>
+            <input type="text" id="username" name="username" placeholder="Enter your Email or Username" required><br>
+            <label for="password">Password</label><br>
+            <div class="password-container">
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                <span class="eye-icon" id="togglePassword">👁️</span>
+            </div><br><br>
+            <div class="links">
+                <a href="#">Forgot Password?</a>
+                <a href="http://127.0.0.1:5500/Frontend/Html/Signup.html">Sign Up</a>
+            </div>
+            <input type="submit" value="Login">
+        </form>
+    </div>
+  </div>
+   
+    </div>
+    <br>
+
+    <div id="container2">
+        <div id="sec1">
+            <div id="sec1-content">24/7</div>
+            <div id="sec1-content2">+91 7719840410</div>
+        </div>
+        <div id="sec2">
+            <h2>Trauma center</h2>
+            <h2>ICU/NICU</h2>
+            <h2>24/7 Pharmacy</h2>
+        </div>
+        <div id="sec3">
+            Your Life 
+            Our Priority
+            🤝
+
+        </div>
+    </div>
+    <br>
+
+    <div id="lastcontainer">
+        <div id="topcontainer">
+
+            <div id="one">
+                <div id="image">   
+
+               <img src="../Gemini_Generated_Image_cjxk9acjxk9acjxk.png" alt="">
+<h2 style="color: white; margin-left: 100px;margin-top: -80px;margin-left: 120px;font-size: 30px;">Abhaya</h2> 
+
+<h2 style="margin-left: 100px;margin-left: 160px;font-size: 25px;color: rgb(58, 182, 231);font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Hospital</h2>
+                </div>
+                
+    
+       <div id="con2">
+        <p style="padding-top: 10px;padding-left: 10px;font-size: 18px;">Providing exceptional healthcare with compassion and excellence since 2019.<br>  Our commitment to your health drives everything we do.</p>
+       </div>
+       <div id="con3">📍Address- Magarpatta Hadapsar <br> Pune - 412214  <br> <br> 📧Email-adityaakhade123@gmail.com <br> <br> 📞Contact-: +91 7719840410 </div>
+            </div>
+
+
+
+
+
+
+
+
+        <div id="two">
+            <h2 style="color: rgb(72, 237, 12);">🤝 Our Insurance Partners</h2>
+
+  <div class="insurance-grid">
+    <div class="insurance-card">➤ Star Health</div>
+    <div class="insurance-card">➤ HDFC ERGO</div>
+    <div class="insurance-card">➤ ICICI Lombard</div>
+    <div class="insurance-card">➤ Bajaj Allianz</div>
+    <div class="insurance-card">➤ TATA AIG</div>
+    <div class="insurance-card">➤ New India Assurance</div>
+    <div class="insurance-card">➤ United India Insurance</div>
+    <div class="insurance-card">➤ Care Health</div>
+    <div class="insurance-card">➤ Reliance Health</div>
+  </div>
+        </div>
+
+
+
+
+
+
+
+        <div id="three">
+            <div class="department-section">
+  <h2 style="margin-top: -40px;margin-left: -50px;">🏥 Our Departments & Doctors</h2>
+
+  <h3>Neurology</h3>
+    <ul style="color: white;">
+      <li>Dr. Aditya Akhade</li>
+      <li>Dr. Sunny Dhumal</li>
+    </ul>
+
+    <h3>Cardiology</h3>
+    <ul style="color: white;">
+      <li>Dr. Rajesh Mehta</li>
+      <li>Dr. Pooja Deshpande</li>
+    </ul>
+  
+
+    <h3>Orthopedics</h3>
+    <ul style="color: white;">
+      <li>Dr. Sandeep Patil</li>
+      <li>Dr. Rohan Verma</li>
+    </ul>
+ 
+
+    <h3>Pediatrics</h3>
+    <ul style="color: white;">
+      <li>Dr. Sneha Joshi</li>
+      <li>Dr. Aarav Malhotra</li>
+    </ul>
+</div>
+
+        </div>
+
+
+
+        <div id="four">
+          <h2 >🌐🔗Stay Connected</h2>
+  <div class="line"></div>
+
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+  </div>
+
+  
+        </div>
+
+        </div>
+        
+    </div>
+    <div id="final-container">
+      <h3>&copy; 2025 Abhaya Hospital. All rights reserved.</h3>
+      <h4 >Designed By Aditya Akhade <br>📧Email-adityaakhade123</h4>
+    </div>
+    
+    <script src="../Javascript/Loginpage.js"></script>
+    <script src="../Javascript/shared-pages.js"></script>
+</body>
+</html>    

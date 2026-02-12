@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="../CSS/doctor post-login dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+     <div class="sidebar">
+  <h2>Abhaya Hospital</h2>
+  <a href="#" onclick="showDoctorDashboard(); return false;">🏠 Dashboard</a>
+  <a href="#" onclick="showAppointments(); return false;">📅 Today’s Appointments</a>
+  <a href="#" onclick="showPrescriptions(); return false;">💊 Prescriptions</a>
+  <a href="#" onclick="showPrescriptionList()">📋 All Prescriptions</a>
+
+  <a href="#" onclick="showPatientHistory(); return false;">📜 Patient History</a>
+   <a href="#" onclick="showProfile(); return false;">👤 Profile</a>
+
+  <a style="background-color: rgb(228, 11, 11);" href="logout.jsp">➡️ Logout</a>
+</div>
+
+
+<div class="header">
+  <div class="content">
+  <h1>Doctor's  Dashboard</h1>
+</div>
+  <form action="logout.jsp" method="post">
+    <button class="logout-btn">Logout</button>
+  </form>
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+
+
+<div class="main-content">
+
+    <!-- DOCTORS DASHBOARD CONTENT -->
+
+<div id="doctorDashboardContent">
+
+  <h2>Doctor Dashboard</h2>
+
+  <div class="card-container">
+
+    <div class="card">
+      <div class="icon">📅</div>
+      <div class="title">Today's Appointments</div>
+      <div class="number">12</div>
+    </div>
+
+    <div class="card">
+      <div class="icon">👥</div>
+      <div class="title">Total Patients</div>
+      <div class="number">45</div>
+    </div>
+
+    <div class="card">
+      <div class="icon">💊</div>
+      <div class="title">Prescriptions Given</div>
+      <div class="number">30</div>
+    </div>
+
+
+     <div class="card">
+      <div class="icon">⏳</div>
+      <div class="title">Remaining Appointments</div>
+      <div class="number">15</div>
+    </div>
+
+
+     <div class="card">
+      <div class="icon">✅</div>
+      <div class="title">Completed Appointments</div>
+      <div class="number">30</div>
+      
+    </div>
+
+<div id="doctorDashboardContent">
+    
+  <div class="doctor-charts-container">
+
+    <div class="chart-box">
+      <h3>Appointments Overview</h3>
+      <canvas id="appointmentsChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3>Patient Cases</h3>
+      <canvas id="patientsChart"></canvas>
+    </div>
+
+  </div>
+
+</div>
+
+    
+  </div>
+
+</div>
+
+
+
+<!-- TODAY APPOINTMENTS CONTENT -->
+<div id="doctorAppointmentsContent" style="display:none;">
+          
+    <h2>Today's Appointments</h2>
+  
+
+  <table class="doctor-appointments-table">
+    <tr>
+      <th>Appointment ID</th>
+      <th>Patient Name</th>
+      <th>Age</th>
+      <th>Time Slot</th>
+      <th>Problem</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    <tr>
+      <td>A001</td>
+      <td>Aditya Akhade</td>
+      <td>24</td>
+      <td>10:00 AM</td>
+      <td>Fever</td>
+      <td><span class="status-pending">Pending</span></td>
+      <td>
+        <button class="view-btn">View Prescription</button>
+        <button class="prescription-btn">Add Prescription</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>A002</td>
+      <td>Sunny Dhumal</td>
+      <td>23</td>
+      <td>11:30 AM</td>
+      <td>Back Pain</td>
+      <td><span class="status-completed">Completed</span></td>
+      <td>
+        <button class="view-btn">View Prescription</button>
+        <button class="prescription-btn">Add Prescription</button>
+      </td>
+    </tr>
+
+  </table>
+
+</div>
+
+
+
+<!-- PRESCRIPTION CONTENT -->
+
+<div id="prescriptionContent" style="display:none;">
+
+  <h2>Add Prescription</h2>
+
+  <div class="prescription-form">
+
+    <div class="form-group">
+      <label>Patient Name</label>
+      <input type="text" value="Sunny Dhumal" readonly>
+    </div>
+
+    <div class="form-group">
+      <label>Age</label>
+      <input type="number" id="prescriptionAge" readonly>
+
+
+    </div>
+
+    <div class="form-group">
+      <label>Appointment ID</label>
+      <input type="text" id="prescriptionAppointmentId" readonly>
+
+    </div>
+
+    <div class="form-group">
+      <label>Diagnosis</label>
+      <textarea placeholder="Enter Diagnosis"></textarea>
+    </div>
+
+    <h3>Medicines</h3>
+
+    <table class="medicine-table">
+      <tr>
+        <th>Medicine</th>
+        <th>Dosage</th>
+        <th>Duration</th>
+        <th>Action</th>
+      </tr>
+
+      <tr>
+  <td><input type="text" placeholder="Medicine Name"></td>
+  <td><input type="text" placeholder="1-0-1"></td>
+  <td><input type="text" placeholder="5 Days"></td>
+  <td><button type="button" onclick="removeRow(this)">❌</button></td>
+      </tr>
+
+
+      <tr>
+        <td><input type="text" placeholder="Medicine Name"></td>
+        <td><input type="text" placeholder="0-1-0"></td>
+        <td><input type="text" placeholder="3 Days"></td>
+      </tr>
+    </table>
+
+    <button type="button" class="add-medicine-btn" onclick="addMedicineRow()">➕ Add Medicine</button>
+
+
+    <div class="form-group">
+      <label>Notes</label>
+      <textarea placeholder="Additional Notes"></textarea>
+    </div>
+
+    <button class="save-btn">💾 Save Prescription</button>
+
+  </div>
+
+</div>
+
+
+
+
+<!-- prescription history  -->
+
+<div id="prescriptionListContent" style="display:none;">
+
+  <h2>All Prescriptions</h2>
+
+  <table class="prescription-table">
+    <tr>
+      <th>Prescription ID</th>
+      <th>Patient</th>
+      <th>Date</th>
+      <th>Diagnosis</th>
+      <th>Action</th>
+    </tr>
+
+    <tr>
+      <td>P001</td>
+      <td>Rahul Patil</td>
+      <td>11-02-2026</td>
+      <td>Viral Fever</td>
+      <td>
+        <button class="view-btn">View</button>
+        <button class="print-btn">Print</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>P002</td>
+      <td>Anita Deshmukh</td>
+      <td>10-02-2026</td>
+      <td>Back Pain</td>
+      <td>
+        <button class="view-btn">View</button>
+        <button class="print-btn">Print</button>
+      </td>
+    </tr>
+
+  </table>
+
+</div>
+
+
+
+<!-- PATIENT HISTORY CONTENT  -->
+
+<div id="patientHistoryContent" style="display:none;">
+
+  <h2>Patient History</h2>
+
+  <!-- 🔹 Patient Details Card -->
+  <div class="patient-card">
+    <div><strong>Name:</strong> Rahul Patil</div>
+    <div><strong>Age:</strong> 25</div>
+    <div><strong>Gender:</strong> Male</div>
+    <div><strong>Blood Group:</strong> B+</div>
+    <div><strong>Phone:</strong> 9876543210</div>
+  </div>
+
+  <!-- 🔍 Search + Filter -->
+  <div class="history-controls">
+    <input type="text" placeholder="🔍 Search Patient">
+    <input type="date">
+  </div>
+
+  <!-- 🔹 Previous Visits Table -->
+  <table class="history-table">
+    <tr>
+      <th>Visit Date</th>
+      <th>Problem</th>
+      <th>Diagnosis</th>
+      <th>Medicines</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    <tr>
+      <td>10-02-2026</td>
+      <td>Fever</td>
+      <td>Viral Fever</td>
+      <td>Paracetamol</td>
+      <td><span class="status-completed">Completed</span></td>
+
+      <td><button class="view-btn">View Full Prescription</button></td>
+    </tr>
+
+    <tr>
+      <td>05-01-2026</td>
+      <td>Back Pain</td>
+      <td>Muscle Strain</td>
+      <td>Ibuprofen</td>
+      <td><span class="status-completed">Completed</span></td>
+
+      <td><button class="view-btn">View Full Prescription</button></td>
+    </tr>
+
+  </table>
+
+</div>
+
+
+<!-- DOCTORS PROFILE CONTENT  -->
+
+<div id="doctorProfileContent" class="content-section">
+
+  <h2>My Profile</h2>
+
+  <div class="profile-card">
+
+    <!-- Left Side - Image -->
+    <div class="profile-left">
+      <img src="../DSC_2741.jpg" alt="Doctor Image" id="doctorImage">
+    </div>
+
+    <!-- Right Side - Details -->
+    <div class="profile-right">
+
+      <div class="profile-grid">
+        <div><strong>Name:</strong> Dr. Aditya Akhade</div>
+        <div><strong>Specialization:</strong> Cardiologist</div>
+        <div><strong>Experience:</strong> 5 Years</div>
+        <div><strong>Qualification:</strong> MBBS, MD</div>
+        <div><strong>Email:</strong> adityaakhade123@gmail.com</div>
+        <div><strong>Phone:</strong> 7719840410</div>
+        <div><strong>Department:</strong> Cardiology</div>
+        <div><strong>Consultation Fees:</strong> ₹500</div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="profile-buttons">
+        <button class="edit-btn">Edit Profile</button>
+        <button class="password-btn">Change Password</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+</div>
+
+
+    <script src="../Javascript/doctor post-login dashboard.js"></script>
+</body>
+</html>

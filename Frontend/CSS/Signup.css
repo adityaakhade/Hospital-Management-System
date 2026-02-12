@@ -1,0 +1,826 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+
+nav{
+    height: 80px;
+    width: 100%;
+background: linear-gradient(135deg, #1c608e, #00b4d8);    color: white;
+backdrop-filter: blur(10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  z-index: 1000;
+    display:flex;
+    position:fixed;
+    z-index: 100;
+   
+}
+#emergency-btn:hover {
+  transform: scale(1.25);
+}
+#background{
+    height: 750px;
+    width: 100%;
+    /* background-color: red; */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#background img{
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    z-index: 1;
+    /* filter: blur(0.3px); */
+}
+#part1{
+    /* background-color: yellow; */
+    flex-basis: 15%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 5px;
+    gap: 5px;
+    padding-left: 45px;
+}
+/* #part2{
+    background-color: red;
+    flex-basis: 25%;
+    padding-top:15px;
+    align-items: center;
+   padding-left: 15px;
+   font-size: 20px;
+   color: white;
+   font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+} */
+
+
+.brand-container {
+  position: relative;
+  display: inline-block;
+  padding: 10px 20px;
+  overflow: hidden;
+}
+
+.brand-text {
+  position: relative;
+  font-size: 30px;
+  font-weight: bold;
+  color: white;
+  z-index: 2;
+
+}
+
+/* ECG Line */
+.ecg-line {
+  position: absolute;
+  top: 50%;
+  left: -100%;
+  width: 200%;
+  height: 60px;
+  transform: translateY(-50%);
+  z-index: 1;
+  padding-top: 8px;
+}
+
+.ecg-line polyline {
+  fill: none;
+  stroke: white;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: ecgMove 5s linear infinite;
+}
+
+/* Animation */
+@keyframes ecgMove {
+  from {
+    stroke-dashoffset: 300;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ecg-line polyline {
+  filter: drop-shadow(0 0 6px white);
+}
+#ecgDot {
+  animation: dotMove 3s linear infinite, dotPulse 1s ease-in-out infinite;
+}
+
+.ecg-line path {
+  fill: none;
+  stroke: rgb(158, 27, 27);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px white);
+}
+
+.brand-text{
+    z-index: 1000;
+    font-size: 35px;
+    
+}
+
+#part3{
+    /* background-color: green; */
+    flex-basis: 60%;
+    display: flex;
+    align-items: center;
+    justify-content:space-evenly;
+    font-size: 25px;
+    
+}
+#part3 a{
+color: black;    
+    text-decoration: none;
+}
+
+#part1 img{
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+    margin-top: 10px;
+    
+}
+
+
+
+.logo-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    margin-top: -10px;
+}
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    /* margin-bottom: 2px; */
+    padding: 10px;
+    margin-left: -70px;
+    /* margin-top: 15px; */
+     font-size: 26px;
+  cursor: pointer;
+  color: white;
+  margin-top: 10px;
+
+}
+
+
+.hamburger div {
+    width: 35px;
+    height: 4px;
+    background-color: white;
+    margin: 3px 0;
+    transition: 0.4s ease;
+}
+
+/* Hamburger to Cross transformation */
+.hamburger.active div:nth-child(1) {
+    transform: rotate(45deg) translate(10px, 10px);
+}
+
+.hamburger.active div:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active div:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Sidebar Menu Styles */
+.sidebar {
+    left: -300px;
+    top: 80px;
+    width: 280px;
+    height: calc( 750px);
+background: linear-gradient(135deg, #206da0, #00b4d8);    color: white;
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+    z-index: 999;
+    transition: left 0.3s ease-out;
+    border-radius: 3px;
+    position: fixed;
+    border-top-right-radius: 5px;
+
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar a {
+    color: white;
+    padding: 15px 20px;
+    text-decoration: none;
+    border-bottom: 1px solid white;
+    font-size: 20px;
+    transition: background-color 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #444;
+}
+
+.scrollbar-container {
+    width: 10px;
+    height: 60px;
+    background-color: #ddd;
+    border-radius: 5px;
+    margin-top: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.scrollbar-container:hover {
+    width: 15px;
+    background-color: #ccc;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.scrollbar {
+    width: 100%;
+    height: 20px;
+    background-color: #999;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.scrollbar:hover {
+    background-color: #777;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+    transform: scaleX(1.1);
+}
+
+
+#mainSignupbox{
+    height: 650px;
+    width: 800px;
+    /* background-color: red; */
+    z-index: 10;
+    margin-left: 400px;
+    position: relative;
+    margin-top: 70px;
+    border-radius: 10px;
+
+
+}
+#mainSignupbox img{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 10;
+    border-radius: 20px;
+
+    
+
+}
+
+#Signupsection{
+    position: absolute;
+    top: 50%;
+    left: 2%;
+    transform: translateY(-50%);
+    width: 45%;
+    z-index: 20;
+    text-align: center;
+    /* background: rgba(255, 255, 255, 0.95); */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    /* box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); */
+    transition: all 0.3s ease;
+    border: rgb(144, 193, 66) solid 0.2px ;
+    margin-left: 12px;
+   height: 600px;
+   line-height: 12.5px;
+   
+}
+
+#Signupsection:hover {
+    /* transform: translateY(-50%) scale(1.02); */
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+}
+
+#Signupsection h2{
+    margin-bottom: 15px;
+    color: black;
+    font-size: 24px;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif ;
+}
+
+#Signupsection form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#Signupsection label{
+    align-self: flex-start;
+    /* margin-bottom: 5px; */
+    color: black;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+#Signupsection input[type="text"]
+{
+    width: 100%;
+    max-width: 250px;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #19497c;
+    border-radius: 15px;
+    font-size: 13.5px;
+    cursor:pointer;
+    margin-top: 5px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+#Signupsection input[type="email"],
+#Signupsection input[type="tel"]
+{
+    width: 100%;
+    max-width: 250px;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #19497c;
+    border-radius: 15px;
+    font-size: 13.5px;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+#Signupsection select
+{
+    width: 100%;
+    max-width: 250px;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #19497c;
+    border-radius: 15px;
+    font-size: 13.5px;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+#Signupsection input[type="password"]{
+    width: 100%;
+    max-width: 250px;
+    padding: 8px;
+    padding-right: 35px; /* Make room for eye icon */
+    margin-bottom: 10px;
+    border: 1px solid #19497c;
+    border-radius: 15px;
+    font-size: 14.5px;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.eye-icon {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+    color: #19497c;
+    transition: color 0.3s ease;
+    margin-top: -4px;
+}
+
+.eye-icon:hover {
+    color: #007bff;
+}
+
+
+
+#Signupsection input[type="text"]:hover ,
+#Signupsection input[type="password"]:hover,
+#Signupsection input[type="email"]:hover,
+#Signupsection input[type="tel"]:hover,
+#Signupsection select:hover{
+    border: 1.5px solid #19497c;
+    box-shadow: 0 0 0 1.5px rgba(25, 73, 124, 0.1);
+}
+
+#Signupsection input[type="text"]:focus ,
+#Signupsection input[type="password"]:focus,
+#Signupsection input[type="email"]:focus,
+#Signupsection input[type="tel"]:focus,
+#Signupsection select:focus{
+    outline: none;
+    background: rgba(255, 255, 255, 1);
+}
+
+
+#Signupsection input[type="submit"]{
+    width: 180px;
+    padding: 12px 20px;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-top: 12px;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    width: 100%;
+  padding-top: -250px;
+  border-radius: 25px;
+  background: linear-gradient(to right, #a8bb40, #41dd91);
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+  height: 40px;
+  
+}
+
+#Signupsection input[type="submit"]:hover{
+    /* background: linear-gradient(45deg, #0056b3, #004085);
+     */
+  background: linear-gradient(to right, #c5d370, #06ab5b);
+
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+}
+#Signupsection a{
+    color: rgb(84, 114, 225);
+    font-size: 17px;
+}
+
+.links {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 250px;
+    margin-bottom: 10px;
+}
+
+
+
+#container2{
+    height: 80px;
+    width: 100%;
+    background-color: rgb(214, 5, 5);
+    display: flex;
+    z-index: 1000;
+}
+
+#sec1{
+    /* background-color: green; */
+    height: 80px;
+flex-basis: 33%;
+ display: flex; 
+
+
+}
+
+
+#sec1-content{
+    height: 70px;
+    width: 70px;
+    /* background-color: rgba(245, 245, 245, 0.438); */
+    margin: 6px 80px;
+    color: white;
+    display: flex;
+    /* align-items: center;
+    justify-content: center; */
+    font-size: 20px;
+    border-radius: 50%;
+    font: bold;
+    padding-left: 12px;
+    padding-top: 24px;
+    background-color: rgba(255, 255, 255, 0.349);
+
+}
+#sec1-content2{
+    height: 80px;
+    width: 50%;
+    /* background-color: aqua; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    color: white;
+}
+
+#sec2{
+    /* background-color: yellow; */
+    height: 80px;
+flex-basis: 37%;
+display: flex;
+align-items:  center;
+justify-content:space-evenly;
+font-size: 12px;
+color: white;
+font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+}
+
+
+
+#sec3{
+    /* background-color: blue; */
+flex-basis: 30%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+color: white;
+}
+
+#lastcontainer{
+    height: 400px;
+    width: 100%;
+    background-color: rgb(1, 1, 54);
+}
+#topcontainer{
+    /* background-color: greenyellow; */
+    height: 350px;
+    width: 100%;
+    display: flex;
+
+}
+
+#one{
+    height: 100%;
+    width: 25%;
+    /* background-color: orange; */
+    color: white;
+
+}
+
+#two{
+    height: 100%;
+    width: 25%;
+
+    /* background-color: red; */
+    
+    
+}
+#three{
+    height: 100%;
+    width: 25%;
+
+    /* background-color: orangered; */
+    
+}
+#four{
+    /* background-color: #206da0; */
+    width: 25%;
+    height: 100%;
+
+
+}
+
+#lastcontainer >#topcontainer >#one >#image  {
+    height: 100px;
+    width: 100%px;
+/* background-color: pink; */
+/* display: flex; */
+}
+
+#lastcontainer >#topcontainer >#one >#image >img  {
+    border-radius: 50%;
+    height: 100px;
+    width: 100px;
+}
+#con2{
+    height: 100px;
+    width: 100%;
+    /* background-color: green; */
+}
+#con3{
+    height: 150px;
+    width: 100%;
+    /* background-color: aqua; */
+    color: white;
+    font-size: 20px;
+    padding-top: 10px;
+    padding-left: 10px;
+    
+
+}
+
+
+.insurance-grid{
+    padding-left: 40px;
+    padding-top: 10px;
+    line-height: 33px;
+    color: white;
+}
+
+.department-section {
+  padding: 40px;
+}
+
+.department-section h2 {
+  text-align: center;
+  color: rgb(72, 237, 12);
+  
+}
+
+
+.department-section >h3{
+    color: white;
+    margin-top: 10px;
+}
+
+.line {
+  width: 60px;
+  height: 3px;
+  background: #00b4d8;
+  margin: 10px 0 25px;
+  border-radius: 10px;
+}
+* Social Icons */
+.social-icons {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.social-icons a {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  background: #00b4d8;
+  transform: translateY(-5px);
+}
+
+#four >h2{
+    margin-left: 40px;
+  color: rgb(72, 237, 12);
+
+  
+
+}
+.social-icons {
+  display: flex;
+  flex-direction: row;     /* Makes them horizontal */
+  justify-content: center; /* Center them */
+  gap: 15px;              /* Space between icons */
+  margin-bottom: 25px;
+}
+
+#final-container{
+    margin-top: 1px;
+    background-color: rgb(1, 1, 54);
+    
+    height: 60px;
+    width: 100%;
+}
+#final-container >h4{
+
+    margin-left: 1000px;
+    margin-top: -30px;
+    color: white;
+
+
+
+
+}
+
+#final-container >h3{
+    padding-top: 15px;
+    color: white;
+    padding-left: 20px;
+    
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    margin-left: 10px;
+}
+
+.badge-admin {
+    background-color: red;
+}
+
+.badge-doctor {
+    background-color: blue;
+}
+
+.badge-patient {
+    background-color: green;
+}
+
+.badge-medical {
+    background-color: purple;
+}
+
+.badge-billing {
+    background-color: orange;
+}
+
+
+
+
+
+.nav-item {
+  position: relative;
+}
+
+.nav-item a {
+  color: black;
+  text-decoration: none;
+  padding: 10px 15px;
+}
+
+/* Hidden panel */
+.hover-panel {
+  position: absolute;
+  top: 200%;
+  left: -200px;
+  width: 580px;
+  background: white;
+  color: black;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  padding: 15px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+  z-index: 9999;
+}
+
+/* Show on hover */
+.nav-item:hover .hover-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Styling inside panel */
+.hover-panel h4 {
+  margin-bottom: 8px;
+  color: #206da0;
+}
+
+.hover-panel ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.hover-panel ul li {
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.hover-panel ul li:hover {
+  color: #00b4d8;
+}

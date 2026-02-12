@@ -1,0 +1,561 @@
+body{
+  margin:0;
+  font-family:Arial;
+}
+.sidebar{
+  height:100vh;
+  width:300px;
+  position:fixed;
+  left:0;
+  top:0;
+  background:#0d2b49;
+}
+.sidebar h2{
+  color:white;
+  text-align:center;
+  padding:15px 0;
+  border-bottom:1px solid #444;
+  font-size: 26px;
+}
+.sidebar a{
+  width: 180px;
+  display:block;
+  color:white;
+  padding:14px 32px;
+  text-decoration:none;
+  font-size: 18px;
+margin-top: 11px;
+border-radius: 100px;
+background-color: rgb(3, 66, 102);
+font-weight: bold;
+margin-left: 20px;
+
+
+
+}
+.sidebar a:hover{
+  background:#0abef0;
+}
+.content{
+  margin-left:230px;
+  padding:20px;
+}
+
+.header{
+  height:82px;
+  background:#1abc9c;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+}
+.logout-btn{
+  background:#e74c3c;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  cursor:pointer;
+}
+.logout-btn:hover{
+  background:#c0392b;
+}
+.header .content h1{
+  font-size: 40px;
+  margin-left: 380px;
+  font-family:'Times New Roman', Times, serif;
+}
+
+
+
+
+.main-content{
+  margin-left:300px;
+  padding:20px;
+  background:white;
+  min-height:100vh;
+  border: solid red 2px;
+}
+
+.card-container{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.card{
+  background:white;
+  width:220px;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.icon{
+  font-size:30px;
+}
+
+.title{
+  font-size:16px;
+  margin-top:10px;
+  color:#555;
+}
+
+.number{
+  font-size:24px;
+  font-weight:bold;
+  margin-top:5px;
+}
+
+/* DASHBOARD CONTENT  */
+
+
+#dashboardContent >h2{
+  background-color:rgb(252, 4, 157);
+  color: white;
+  text-align: center;
+  height: 35px;
+  padding-top: 12px;
+  width: 180px;
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  border-radius: 12px;
+  border: solid black 1px;
+  
+}
+
+
+
+
+/* Appointments table */
+.appt-table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  margin-top:20px;
+}
+
+.appt-table th,
+.appt-table td{
+  padding:12px;
+  border-bottom:1px solid #ddd;
+  text-align:left;
+}
+
+.appt-table th{
+  background:#1abc9c;
+
+  font-weight:bold;
+}
+
+.appt-table tr:hover{
+  background:#f9f9f9;
+}
+
+.appt-table button{
+  padding:6px 12px;
+  border:none;
+  border-radius:5px;
+  background:#1abc9c;
+  color:white;
+  cursor:pointer;
+}
+
+.appt-table button:hover{
+  background:#159a80;
+}
+
+
+#appointmentsContent >h2{
+  background-color:rgb(252, 4, 157);
+  color: white;
+  text-align: center;
+  height: 35px;
+  padding-top: 12px;
+  width: 180px;
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  border-radius: 12px;
+  border: solid black 1px;
+
+  
+}
+
+
+
+
+
+/* Billing Table */
+.billing-table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  margin-top:20px;
+}
+
+.billing-table th,
+.billing-table td{
+  padding:12px;
+  border-bottom:1px solid #ddd;
+  text-align:left;
+}
+
+.billing-table th{
+  
+  background:#1abc9c;
+
+  font-weight:bold;
+}
+
+.billing-table tr:hover{
+  background:#f9f9f9;
+}
+
+.view-btn {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.generate-btn {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.view-btn:hover {
+  background-color: #2980b9;
+}
+
+.generate-btn:hover {
+  background-color: #1e8449;
+}
+
+.paid {
+  color: green;
+  font-weight: bold;
+}
+
+.unpaid {
+  color: red;
+  font-weight: bold;
+}
+
+
+
+#billingContent >h2{
+  background-color:rgb(252, 4, 157);
+  color: white;
+  text-align: center;
+  height: 35px;
+  padding-top: 12px;
+  width: 180px;
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  border-radius: 12px;
+  border: solid black 1px;
+}
+
+
+/* REPORTS TABLE  */
+
+/* .reports-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.reports-table th,
+.reports-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+.reports-table th {
+  background-color: #1abc9c;
+  color: white;
+  font-size: 16px;
+}
+
+.reports-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.reports-table tr:hover {
+  background-color: #f1f1f1;
+} */
+
+
+
+.reports-table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  margin-top:20px;
+}
+
+.reports-table th,
+.reports-table td{
+  padding:12px;
+  border-bottom:1px solid #ddd;
+  text-align:left;
+}
+
+.reports-table th{
+  background:#1abc9c;
+  /* background:#f1f1f1; */
+  font-weight:bold;
+}
+
+.reports-table tr:hover{
+  background:#f9f9f9;
+}
+
+#reportsContent >h2{
+  background-color:rgb(252, 4, 157);
+  color: white;
+  text-align: center;
+  height: 35px;
+  padding-top: 12px;
+  width: 180px;
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  border-radius: 12px;
+  border: solid black 1px;
+
+}
+
+
+
+
+
+
+
+
+/* USERS content  */
+.charts-container{
+  display:flex;
+  gap:30px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+
+.chart-box{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  width:420px;
+}
+
+
+
+
+
+.users-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+}
+
+.users-table th,
+.users-table td{
+  border:1px solid #ddd;
+  padding:12px;
+  text-align:center;
+}
+
+.users-table th{
+  background:#1abc9c;
+  color:black;
+}
+
+.users-table tr:nth-child(even){
+  background:#f9f9f9;
+}
+
+
+.add-btn{
+  background:#1abc9c;
+  color:white;
+  border:none;
+  padding:10px 16px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.add-btn:hover{
+  background:#16a085;
+}
+
+
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-box{
+  background:white;
+  padding:20px;
+  width:300px;
+  border-radius:10px;
+}
+
+.modal-box input,
+.modal-box select{
+  width:100%;
+  padding:8px;
+  margin:8px 0;
+}
+
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+
+.users-table button{
+  padding:6px 10px;
+  border:none;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:14px;
+  margin-right:4px;
+}
+/* View button */
+.users-view-btn{
+  background:#3498db;
+  color:white;
+}
+.users-view-btn:hover{
+  background:#2980b9;
+}
+
+/* Edit button */
+.users-edit-btn{
+  background:#f39c12;
+  color:white;
+}
+.users-edit-btn:hover{
+  background:#e67e22;
+}
+
+/* Delete button */
+.users-delete-btn{
+  background:#e74c3c;
+  color:white;
+  border:none;
+  padding:6px 10px;
+  cursor:pointer;
+  border-radius:4px;
+}
+.users-delete-btn:hover{
+  background:#c0392b;
+}
+
+#usersContent2 >h2{
+  background-color:rgb(252, 4, 157);
+  color: white;
+  text-align: center;
+  height: 35px;
+  padding-top: 12px;
+  width: 180px;
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  border-radius: 12px;
+  border: solid black 1px;
+
+}
+
+
+
+.doctors-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+}
+
+.doctors-table th,
+.doctors-table td{
+  border:1px solid #ddd;
+  padding:12px;
+  text-align:center;
+}
+
+.doctors-table th{
+  background:#1abc9c;
+  color:black;
+}
+
+#doctorsContent2 >h2{
+  background-color:rgb(252, 4, 157);
+  color: white;
+  text-align: center;
+  height: 35px;
+  padding-top: 12px;
+  width: 180px;
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  border-radius: 12px;
+  border: solid black 1px;
+
+}
+
+.status.active{
+  color:green;
+  font-weight:bold;
+}
+
+.status.inactive{
+  color:red;
+  font-weight:bold;
+}
+
+.delete-btn{
+  background:#e74c3c;
+  color:white;
+  border:none;
+  padding:6px 10px;
+  cursor:pointer;
+  border-radius:4px;
+}
+
+.delete-btn:hover{
+  background:#c0392b;
+}
+
+.doctors-table button{
+  padding:6px 10px;
+  border:none;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:14px;
+  margin-right:4px;
+}
+
+/* View button */
+.doctors-table button:nth-child(1){
+  background:#3498db;
+  color:white;
+}
+.doctors-table button:nth-child(1):hover{          
+  background:#2980b9;
+}
+
+/* Edit button */
+.doctors-table button:nth-child(2){
+  background:#f39c12;
+  color:white;
+}
+.doctors-table button:nth-child(2):hover{
+  background:#e67e22;
+}
+
