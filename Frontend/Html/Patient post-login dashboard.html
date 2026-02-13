@@ -3,18 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doctor Dashboard</title>
-    <link rel="stylesheet" href="../CSS/doctor post-login dashboard.css">
+    <title>Patient Dashboard</title>
+    <link rel="stylesheet" href="../CSS/Patient post-login dashboard.css">
 </head>
 <body>
      <div class="sidebar">
   <h2>Abhaya Hospital</h2>
-  <a href="#" onclick="showDashboard(); return false;">🏠 Dashboard</a>
-  <a href="#" onclick="showUsers(); return false;">👥 Users</a>
-  <a href="#" onclick="showDoctors(); return false;">👨‍⚕️ Doctors</a>
-  <a href="#" onclick="showAppointments(); return false;">📅 Appointments</a>
-   <a href="#" onclick="showBilling(); return false;">💳 Billing</a>
-  <a href="#" onclick="showReports(); return false;">📊 Reports</a>
+<a href="#" onclick="showPatientDashboard(); return false;">🏠 Dashboard</a>
+<a href="#" onclick="showBookAppointment(); return false;">📅 Book Appointment</a>
+<a href="#" onclick="showMyAppointments(); return false;">📋 My Appointments</a>
+<a href="#" onclick="showMyPrescriptions(); return false;">💊 My Prescriptions</a>
+<a href="#" onclick="showPatientProfile(); return false;">👤 Profile</a>
 
   <a style="background-color: rgb(228, 11, 11);" href="logout.jsp">➡️ Logout</a>
 </div>
@@ -22,31 +21,288 @@
 
 <div class="header">
   <div class="content">
-  <h1>Admin Dashboard</h1>
+  <h1>Patient Dashboard</h1>
 </div>
   <form action="logout.jsp" method="post">
     <button class="logout-btn">Logout</button>
   </form>
+</div> 
+
+
+<!-- MAIN SECTION  -->
+
+<div class="main-content">
+
+  <!-- PATIENT DASHBOARD CONTENT   -->
+
+<div id="patientDashboardContent">
+
+  <h2>Patient Dashboard</h2>
+
+  <div class="patient-cards">
+
+    <div class="patient-card">
+      <div class="card-header">Upcoming Appointments</div>
+      <div class="card-body">
+        <h3>2</h3>
+        <p>Scheduled Visits</p>
+      </div>
+    </div>
+
+    <div class="patient-card">
+      <div class="card-header">Past Appointments</div>
+      <div class="card-body">
+        <h3>5</h3>
+        <p>Completed Visits</p>
+      </div>
+    </div>
+
+    <div class="patient-card">
+      <div class="card-header">Active Prescriptions</div>
+      <div class="card-body">
+        <h3>1</h3>
+        <p>Ongoing Treatments</p>
+      </div>
+    </div>
+
+    <div class="patient-card">
+      <div class="card-header">Pending Bills</div>
+      <div class="card-body">
+        <h3>₹1500</h3>
+        <p>Unpaid Amount</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- BOOK APPOINTMENT CONTENT -->
+<div id="bookAppointmentContent" style="display:none;">
+
+  <h2 >Book Appointment</h2>
+
+  <div class="appointment-form">
+
+    <!-- Department -->
+    <label>Select Department</label>
+    <select id="department" onchange="updateDoctors()">
+      <option value="">-- Select Department --</option>
+      <option value="cardiology">Cardiology</option>
+      <option value="neurology">Neurology</option>
+      <option value="orthopedics">Orthopedics</option>
+      <option value="general">General Medicine</option>
+      <option value="pediatrics">Pediatrics</option>
+    </select>
+
+    <!-- Doctor -->
+    <label>Select Doctor</label>
+    <select id="doctor">
+      <option value="">ADITYA AKHADE</option>
+      <option value="">SUNNY DHUMAL</option>
+      <option value="">RUSHIKESH BHONDAVE</option>
+    </select>
+
+    <!-- Date -->
+    <label>Select Date</label>
+    <input type="date" id="appointmentDate">
+
+    <!-- Time Slot -->
+    <label>Select Time Slot</label>
+    <select id="timeSlot">
+      <option>09:00 AM</option>
+      <option>09:30 AM</option>
+      <option>10:00 AM</option>
+      <option>10:30 AM</option>
+    </select>
+
+    <!-- Reason -->
+    <label>Reason for Visit</label>
+    <textarea rows="3" placeholder="Describe your problem..."></textarea>
+
+    <!-- Submit -->
+    <button class="confirm-btn" onclick="confirmAppointment()">
+      Confirm Appointment
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- MY APPOINTMENTS -->
+<div id="myAppointmentsContent" style="display:none;">
+
+  <h2 >My Appointments</h2>
+
+  <!-- Filter Dropdown -->
+  <!-- <div class="appointment-filter">
+    <select onchange="filterAppointments(this.value)">
+      <option value="all">All</option>
+      <option value="scheduled">Scheduled</option>
+      <option value="completed">Completed</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+  </div> -->
+
+  <table class="appointments-table" id="appointmentsTable">
+    <tr>
+      <th>ID</th>
+      <th>Doctor</th>
+      <th>Department</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    <tr data-status="scheduled">
+      <td>#102</td>
+      <td>Dr. Sharma</td>
+      <td>Cardiology</td>
+      <td>12-02-2026</td>
+      <td>09:00 AM</td>
+      <td><span class="status scheduled">Scheduled</span></td>
+      <td><button class="cancel-btn" onclick="cancelAppointment(this)">Cancel</button></td>
+    </tr>
+
+    <tr data-status="completed">
+      <td>#089</td>
+      <td>Dr. Reddy</td>
+      <td>Neurology</td>
+      <td>02-01-2026</td>
+      <td>10:30 AM</td>
+      <td><span class="status completed">Completed</span></td>
+      <td><button class="view-btn">View</button></td>
+    </tr>
+
+  </table>
+
+</div>
+
+
+
+<!-- MY PRESCRIPTIONS -->
+<div id="myPrescriptionsContent" style="display:none;">
+
+  <h2>My Prescriptions</h2>
+
+  <!-- Search Bar -->
+  <div class="prescription-search">
+    <input type="text" placeholder="Search by Doctor or Department...">
+  </div>
+
+  <!-- Prescription Card 1 -->
+  <div class="prescription-card">
+
+    <div class="prescription-header">
+      <h3>Dr. Sharma</h3>
+      <span>Cardiology</span>
+    </div>
+
+    <div class="prescription-body">
+      <p><strong>Date:</strong> 12-02-2026</p>
+      <p class="diagnosis">
+        <strong>Diagnosis:</strong> Hypertension
+      </p>
+
+      <p><strong>Medicines:</strong></p>
+      <ul>
+        <li>Amlodipine – 1 tablet daily</li>
+        <li>Aspirin – After food</li>
+      </ul>
+    </div>
+
+    <div class="prescription-actions">
+      <button class="view-btn">View Details</button>
+      <button class="download-btn">Download PDF</button>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- PROFILE PAGE -->
+<div id="profileContent" style="display:none;">
+
+  <h2>My Profile</h2>
+
+  <!-- Top Profile Card -->
+  <div class="profile-card">
+
+    <div class="profile-top">
+      <img src="../DSC_2741.jpg" class="profile-img">
+
+      <h3>Aditya Akhade</h3>
+      <p class="patient-id">Patient ID: ADI 123</p>
+
+      <button class="edit-btn" onclick="enableEdit()">Edit Profile</button>
+    </div>
+
+    <!-- Details Section -->
+    <div class="profile-details">
+
+      <div class="profile-column">
+
+        <label>Full Name</label>
+        <input type="text" value="Aditya Akhade" disabled>
+
+        <label>Email</label>
+        <input type="email" value="adityaakhade123@gmail.com" disabled>
+
+        <label>Phone</label>
+        <input type="text" value="7719840410" disabled>
+
+        <label>Date of Birth</label>
+        <input type="date" value="2002-10-16" disabled>
+
+      </div>
+
+      <div class="profile-column">
+
+        <label>Gender</label>
+        <input type="text" value="Male" disabled>
+
+        <label>Blood Group</label>
+        <input type="text" value="O+" disabled>
+
+        <label>Address</label>
+        <input type="text" value="Pune, Maharashtra" disabled>
+
+        <label>Emergency Contact</label>
+        <input type="text" value="7719840410" disabled>
+
+      </div>
+
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="profile-actions" style="display:none;">
+      <!-- <button class="save-btn">Save Changes</button> -->
+       <button class="save-btn" onclick="saveProfile()">Save Changes</button>
+
+      <button class="cancel-btn-profile" onclick="cancelEdit()">Cancel</button>
+
+      <div class="profile-loader" style="display:none;">
+  <div class="spinner"></div>
+  <p>Saving Changes...</p>
+</div>
+
+    </div>
+
+  </div>
+
 </div>
 
 
 
 
 
+</div>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-    <script src="../Javascript/doctor post-login dashboard.js"></script>
+    <script src="../Javascript/Patient post-login.js"></script>
 </body>
 </html>
