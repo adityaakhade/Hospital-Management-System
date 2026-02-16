@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../CSS/Pharmacy post-login dashboard.css">
+</head>
+<body>
+    <div class="sidebar">
+  <h2>Abhaya Hospital</h2>
+  <a href="#" onclick="showPharmacyDashboard(); return false;">🏠 Dashboard</a>
+  <a href="#" onclick="showPrescritions(); return false;">📋 Prescriptions</a>
+  <a href="#" onclick="showDispensed(); return false;">✅ Dispensed</a>
+  <a href="#" onclick="showInventory(); return false;">📦 Inventory</a>
+  <a href="#" onclick="showBilling(); return false;">💰 Billing</a>
+  <a href="#" onclick="showreports(); return false;">📊 Reports</a>
+
+
+  <a style="background-color: rgb(228, 11, 11);" href="logout.jsp">➡️ Logout</a>
+</div>
+
+
+<div class="header">
+  <div class="content">
+  <h2 style="color: white;">Pharmacy Dashboard</h2>
+</div>
+  <form action="logout.jsp" method="post">
+    <button class="logout-btn">Logout</button>
+  </form>
+</div>
+
+
+<!-- MAIN CONTENT .....................................................................................................-->
+
+
+
+<div class="main-content">
+
+
+   
+
+<!-- DASHBOARD CONTENT .....................................................................................................-->
+    <div id="DashboardContent" style="display:block;">
+
+  <heading id="headingcontent">
+        <h2>Pharmacy Dashboard</h2>
+    </heading>
+
+    <div class="card-container">
+
+
+        <div class="card">
+    <div style="text-align: center;" class="card-header">
+        Total Prescriptions
+    </div>
+    <div style="text-align: center;" class="card-body">
+        <p>3</p>
+    </div>
+         </div>
+
+         
+
+        <div class="card">
+            <div style="text-align: center;" class="card-header">
+                Pending Prescriptions
+            </div>
+            <div style="text-align: center;" class="card-body">
+                <p id="pendingPrescriptions">0</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div style="text-align: center;" class="card-header">
+                Today's Sales
+            </div>
+            <div style="text-align: center;" class="card-body">
+                <p>₹ <span id="todaySales">0</span></p>
+            </div>
+        </div>
+
+        <div  class="card alert">
+            <div style="text-align: center;" class="card-header">
+                Low Stock Alerts
+            </div>
+            <div style="text-align: center;" class="card-body">
+                <p id="lowStock">0 Medicines</p>
+            </div>
+        </div>
+
+        <div class="card alert">
+            <div style="text-align: center;" class="card-header">
+                Expiring Soon
+            </div>
+            <div style="text-align: center;" class="card-body">
+                <p id="expiringSoon">0 Medicines</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="salesChart"></canvas>
+    </div>
+    </div>
+
+
+
+
+    <!-- PRESCRIPTION SECTION  .....................................................................................................-->
+
+
+
+    <div id="PrescriptionContent" style="display:none;">
+
+
+
+
+   <!-- Page Title -->
+    <div class="page-title">
+        <h2>Prescriptions</h2>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+        <div class="mini-card">
+            <div class="mini-header green">Pending</div>
+            <div class="mini-body" id="pendingCount">0</div>
+        </div>
+
+        <div class="mini-card">
+            <div class="mini-header green">Ready to Dispense</div>
+            <div class="mini-body" id="readyCount">0</div>
+        </div>
+
+        <div class="mini-card">
+            <div class="mini-header green">Dispensed Today</div>
+            <div class="mini-body" id="dispensedCount">0</div>
+        </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="filter-card">
+        <div class="filters-left">
+            <input type="text" id="searchInput" placeholder="Search by Rx ID or Patient">
+        </div>
+
+        <div class="filters-right">
+            <select id="statusFilter">
+                <option>All Status</option>
+                <option>Pending</option>
+                <option>Ready</option>
+                <option>Dispensed</option>
+            </select>
+
+            <input type="date" id="dateFilter">
+
+            <button class="reset-btn" onclick="resetFilters()">Reset</button>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Prescription Table -->
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr style="background-color: #16a085 ; width: 100%; border-radius: 10px 10px 0 0;">
+                    <th>Rx ID</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Medicines</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            
+            </thead>
+
+            
+            <tbody id="prescriptionTable">
+
+<tr>
+    <td class="rx-id">RX-101</td>
+    <td>
+        Rahul Sharma
+        <div class="sub-text">P-1001</div>
+    </td>
+    <td>Dr. Mehta</td>
+    <td>
+        15 Feb 2026
+        <div class="sub-text">10:30 AM</div>
+    </td>
+    <td>
+        Paracetamol 500mg
+        <div class="sub-text">+2 more</div>
+    </td>
+    <td>
+        <span class="status pending">Pending</span>
+    </td>
+    <td>
+        <button class="btn view">View</button>
+        <button class="btn process">Process</button>
+    </td>
+</tr>
+
+<tr>
+    <td class="rx-id">RX-102</td>
+    <td>
+        Anjali Rao
+        <div class="sub-text">P-1002</div>
+    </td>
+    <td>Dr. Kumar</td>
+    <td>
+        15 Feb 2026
+        <div class="sub-text">11:15 AM</div>
+    </td>
+    <td>
+        Amoxicillin 250mg
+    </td>
+    <td>
+        <span class="status ready">Ready</span>
+    </td>
+    <td>
+        <button class="btn process">Dispense</button>
+    </td>
+</tr>
+
+<tr>
+    <td class="rx-id">RX-103</td>
+    <td>
+        Vikram Singh
+        <div class="sub-text">P-1003</div>
+    </td>
+    <td>Dr. Shah</td>
+    <td>
+        14 Feb 2026
+        <div class="sub-text">4:20 PM</div>
+    </td>
+    <td>
+        Cough Syrup
+    </td>
+    
+    <td>
+        <button class="btn view">View Bill</button>
+    </td>
+</tr>
+
+<tr>
+    <td class="rx-id">RX-104</td>
+    <td>
+        Sneha Patil
+        <div class="sub-text">P-1004</div>
+    </td>
+    <td>Dr. Mehta</td>
+    <td>
+        16 Feb 2026
+        <div class="sub-text">9:45 AM</div>
+    </td>
+    <td>
+        Azithromycin
+        <div class="sub-text">+1 more</div>
+    </td>
+    <td>
+        <span class="status pending">Pending</span>
+    </td>
+    <td>
+        <button class="btn view">View</button>
+        <button class="btn process">Process</button>
+    </td>
+</tr>
+
+<tr>
+    <td class="rx-id">RX-105</td>
+    <td>
+        Rohit Deshmukh
+        <div class="sub-text">P-1005</div>
+    </td>
+    <td>Dr. Kumar</td>
+    <td>
+        16 Feb 2026
+        <div class="sub-text">1:30 PM</div>
+    </td>
+    <td>
+        Metformin 500mg
+    </td>
+    <td>
+        <span class="status ready">Ready</span>
+    </td>
+    <td>
+        <button class="btn process">Dispense</button>
+    </td>
+</tr>
+
+</tbody>
+
+
+        </table>
+    </div>
+
+
+
+    
+</div>
+
+
+<!-- DISPENSED PRESCRIPTIONS SECTION .....................................................................................................-->
+
+<div id="DispensedContent" style="display:none;">
+
+    <div id="page-title">
+        <h2>Dispensed </h2>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rx ID</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Medicines</th>
+                    <th>Status</th>
+                    <th>Bill</th>
+                </tr>
+            </thead>
+
+          <tbody>
+
+<tr>
+    <td class="rx-id">RX-103</td>
+    <td>
+        Vikram Singh
+        <div class="sub-text">P-1003</div>
+    </td>
+    <td>Dr. Shah</td>
+    <td>
+        14 Feb 2026
+        <div class="sub-text">4:20 PM</div>
+    </td>
+    <td>Cough Syrup</td>
+    <td>
+        <span class="status dispensed">Dispensed</span>
+    </td>
+    <td>
+        <button class="btn view">View Bill</button>
+    </td>
+</tr>
+
+<tr>
+    <td class="rx-id">RX-106</td>
+    <td>
+        Priya Nair
+        <div class="sub-text">P-1006</div>
+    </td>
+    <td>Dr. Mehta</td>
+    <td>
+        13 Feb 2026
+        <div class="sub-text">3:00 PM</div>
+    </td>
+    <td>Paracetamol</td>
+    <td>
+        <span class="status dispensed">Dispensed</span>
+    </td>
+    <td>
+        <button class="btn view">View Bill</button>
+    </td>
+</tr>
+
+</tbody>
+
+
+        </table>
+    </div>
+
+</div>
+
+
+
+<!-- INVENTORY SECTION .....................................................................................................-->
+
+<div id="inventorySection" style="display:none;"> 
+
+    <div id="inventoryTitle">
+        <h2>Inventory Management</h2>
+    </div>
+
+    <!-- Summary Cards -->
+    <div id="inventorySummaryCards">
+
+        <div class="inventoryCard">
+            <div class="inventoryCardHeader totalCard">Total Medicines</div>
+            <div class="inventoryCardBody">8</div>
+        </div>
+
+        <div class="inventoryCard">
+            <div class="inventoryCardHeader lowStockCard">Low Stock</div>
+            <div class="inventoryCardBody">2</div>
+        </div>
+
+        <div class="inventoryCard">
+            <div class="inventoryCardHeader outStockCard">Out of Stock</div>
+            <div class="inventoryCardBody">1</div>
+        </div>
+
+    </div>
+
+    <!-- Add Button -->
+    <div id="inventoryAddButtonWrapper">
+        <button id="inventoryAddBtn">+ Add Medicine</button>
+    </div>
+
+
+
+    <!-- ADD MEDICINE FORM (SLIDE DOWN) -->
+<div id="addMedicineFormWrapper">
+
+    <form id="addMedicineForm">
+
+        <!-- SECTION 1 -->
+        <div class="formCard">
+            <h3 class="formTitle">Basic Information</h3>
+
+            <div class="formGrid">
+                <div class="formGroup">
+                    <label>Medicine Name</label>
+                    <input type="text" placeholder="Enter medicine name" />
+                </div>
+
+                <div class="formGroup">
+                    <label>Category</label>
+                    <select>
+                        <option>Tablet</option>
+                        <option>Capsule</option>
+                        <option>Syrup</option>
+                        <option>Injection</option>
+                        <option>Ointment</option>
+                        <option>Drops</option>
+                    </select>
+                </div>
+
+                <div class="formGroup">
+                    <label>Manufacturer</label>
+                    <input type="text" placeholder="Enter manufacturer name" />
+                </div>
+
+                <div class="formGroup">
+                    <label>Supplier</label>
+                    <input type="text" placeholder="Enter supplier name" />
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="formCard">
+            <h3 class="formTitle">Batch Details</h3>
+
+            <div class="formGrid">
+                <div class="formGroup">
+                    <label>Batch Number</label>
+                    <input type="text" placeholder="Enter batch number" />
+                </div>
+
+                <div class="formGroup">
+                    <label>Quantity</label>
+                    <input type="number" />
+                </div>
+
+                <div class="formGroup">
+                    <label>Purchase Price (₹)</label>
+                    <input type="number" />
+                </div>
+
+                <div class="formGroup">
+                    <label>Selling Price (₹)</label>
+                    <input type="number" />
+                </div>
+
+                <div class="formGroup">
+                    <label>Expiry Date</label>
+                    <input type="date" />
+                </div>
+            </div>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="formActions">
+            <button type="button" id="cancelMedicineBtn" class="btnCancel">Cancel</button>
+            <button type="submit" class="btnSave">Save Medicine</button>
+        </div>
+
+    </form>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Inventory Table -->
+    <div id="inventoryTableContainer" style="margin-top: 30px;">
+        <table id="inventoryTable">
+            <thead id="inventoryTableHead">
+                <tr>
+                    <th>Medicine</th>
+                    <th>Category</th>
+                    <th>Batch No</th>
+                    <th>Quantity</th>
+                    <th>Expiry</th>
+                    <th>Price (₹)</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="inventoryTableBody">
+
+                <tr>
+                    <td>Paracetamol 500mg</td>
+                    <td>Tablet</td>
+                    <td>B-1023</td>
+                    <td>
+                        <div class="stock-progress-container">
+                            <span class="stock-quantity">120</span>
+                            <div class="stock-bar">
+                                <div class="stock-bar-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Dec 2027</td>
+                    <td>25</td>
+                    <td><span class="inventoryStatus inStock">In Stock</span></td>
+                    <td>
+                        <button class="inventoryEditBtn">Edit</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Amoxicillin 250mg</td>
+                    <td>Capsule</td>
+                    <td>B-2034</td>
+                    <td>
+                        <div class="stock-progress-container">
+                            <span class="stock-quantity">18</span>
+                            <div class="stock-bar">
+                                <div class="stock-bar-fill" style="width: 15%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        Aug 2026
+                        <div class="expiry-warning">
+                            <span class="expiry-warning-icon">⚠</span>
+                            Expiring Soon
+                        </div>
+                    </td>
+                    <td>45</td>
+                    <td><span class="inventoryStatus lowStock">Low Stock</span></td>
+                    <td>
+                        <button class="inventoryEditBtn">Edit</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Cough Syrup</td>
+                    <td>Syrup</td>
+                    <td>B-3312</td>
+                    <td>
+                        <div class="stock-progress-container">
+                            <span class="stock-quantity">0</span>
+                            <div class="stock-bar">
+                                <div class="stock-bar-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        May 2026
+                        <div class="expiry-warning" style="background-color: #fee2e2; color: #b91c1c;">
+                            <span class="expiry-warning-icon">⚠</span>
+                            Expired
+                        </div>
+                    </td>
+                    <td>75</td>
+                    <td><span class="inventoryStatus outStock">Out of Stock</span></td>
+                    <td>
+                        <button class="inventoryEditBtn">Edit</button>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+<!-- PHARMACY BILLING SECTION .....................................................................................................-->
+<div id="billingPage" class="page">
+
+  <!-- 1️Billing Header -->
+  <div id="billingHeader">
+    <h2>Pharmacy Billing</h2>
+    <button id="newBillBtn">➕ New Bill</button>
+  </div>
+
+  <!-- 2️ Patient & Billing Information Section -->
+  <div class="card" id="patientBillingCard">
+    <h3>Patient & Billing Details</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="patientName">Patient Name</label>
+        <select id="patientName">
+          <option value="">Select Patient</option>
+          <option value="Rahul Sharma">Rahul Sharma</option>
+          <option value="Anjali Rao">Anjali Rao</option>
+          <option value="Vikram Singh">Vikram Singh</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="prescriptionId">Prescription ID</label>
+        <input type="text" id="prescriptionId" placeholder="Optional" />
+      </div>
+      <div class="form-group">
+        <label for="billNumber">Bill Number</label>
+        <input type="text" id="billNumber" readonly />
+      </div>
+      <div class="form-group">
+        <label for="billDate">Date & Time</label>
+        <input type="text" id="billDate" readonly />
+      </div>
+      <div class="form-group">
+        <label for="paymentMethod">Payment Method</label>
+        <select id="paymentMethod">
+          <option value="Cash">Cash</option>
+          <option value="UPI">UPI</option>
+          <option value="Card">Card</option>
+          <option value="Insurance">Insurance</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3️ Medicines Section -->
+  <div class="card" id="medicineCard">
+    <h3>Medicine Details</h3>
+    <table id="medicineTable">
+      <thead>
+        <tr>
+          <th>Medicine</th>
+          <th>Quantity</th>
+          <th>Price (₹)</th>
+          <th>Total (₹)</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button id="addMedicineRow">➕ Add Medicine Row</button>
+  </div>
+
+  <!-- 4️ Bill Summary Section -->
+  <div class="card" id="billSummaryCard">
+    <h3>Bill Summary</h3>
+    <div class="summary-grid">
+      <div class="summary-group">
+        <label>Subtotal</label>
+        <input type="text" id="subtotal" readonly value="0" />
+      </div>
+      <div class="summary-group">
+        <label>Discount (₹)</label>
+        <input type="number" id="discount" value="0" min="0" />
+      </div>
+      <div class="summary-group">
+        <label>GST (₹)</label>
+        <input type="number" id="gst" value="0" min="0" />
+      </div>
+      <div class="summary-group">
+        <label>Grand Total</label>
+        <input type="text" id="grandTotal" readonly value="0" />
+      </div>
+      <div class="summary-group">
+        <label>Amount Paid</label>
+        <input type="number" id="amountPaid" value="0" min="0" />
+      </div>
+      <div class="summary-group">
+        <label>Balance</label>
+        <input type="text" id="balance" readonly value="0" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 5️ Action Buttons -->
+  <div id="billingActions">
+    <button id="cancelBill">Cancel</button>
+    <button id="generateBill">Generate Invoice</button>
+  </div>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="../Javascript/Pharmacy post-login.js"></script>
+</body>
+</html>
