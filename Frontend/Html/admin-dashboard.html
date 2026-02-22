@@ -8,12 +8,20 @@
     <link rel="stylesheet" href="../CSS/Signup.css">
 </head>
 <body>
+
+
+    <!-- SIDEBAR CONTENT  ===================================================================================================================================================== -->
     <div id="sidebar" class="sidebar">
-        <a href="#" onclick="selectRole('admin')">👨‍💼Admin</a>
-        <a href="#" onclick="selectRole('doctor')">🩺Doctor</a>
-        <a href="#" onclick="selectRole('patient')">🧑‍⚕️Patient</a>
-        <a href="#" onclick="selectRole('medical')">💊Medical</a>
-        <a href="#" onclick="selectRole('billing')">💳Billing</a>
+        <a href="#" onclick="selectRole('admin'); setRoleActive(this); return false;">👨‍💼Admin</a>
+
+<a href="#" onclick="selectRole('doctor'); setRoleActive(this); return false;">🩺Doctor</a>
+
+<a href="#" onclick="selectRole('patient'); setRoleActive(this); return false;">🧑‍⚕️Patient</a>
+
+<a href="#" onclick="selectRole('medical'); setRoleActive(this); return false;">💊Medical</a>
+
+<a href="#" onclick="selectRole('billing'); setRoleActive(this); return false;">💳Billing</a>
+
     </div>
     <nav>
         <div id="part1">
@@ -53,6 +61,10 @@
             </div>
         </div>
     </nav>
+
+
+
+    <!-- BACKGROUND IMAGE ==========================================================================================================================================================================  -->
     <div id="background">
         <img src="https://imgs.search.brave.com/21AE0GwlGej3Uj4nrfGh4SfegtSWCj8O5qll_sLUg98/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTI5/ODM3NTgwOS9waG90/by9lbXB0eS1sdXh1/cnktbW9kZXJuLWhv/c3BpdGFsLXJvb20u/anBnP3M9NjEyeDYx/MiZ3PTAmaz0yMCZj/PUNPSllOSWlHdktm/Z2lOSVRkRTJJWm1I/bzMxdHpVZXdLNjRq/d3V2OGdsZ0E9" alt="">
         <div id="dashboard">
@@ -61,6 +73,13 @@
             <a href="Loginpage.html">Logout</a>
         </div>
     </div>
+
+
+
+
+<!-- MAIN CONTAINER ==========================================================================================================================================================================================  -->
+
+
     <div id="container2">
         <div id="sec1">
             <div id="sec1-content">24/7</div>
@@ -76,6 +95,7 @@
         </div>
     </div>
     <br>
+    
     <div id="lastcontainer">
         <!-- Footer content -->
     </div>

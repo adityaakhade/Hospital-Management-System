@@ -5,11 +5,11 @@
     
 }
 
-
+/* NAV SECTION -------------------------------------------------------------------------------------------------------- */
 nav{
     height: 80px;
     width: 100%;
-background: linear-gradient(135deg, #1c608e, #00b4d8);    color: white;
+background: linear-gradient(135deg,#1abc9c,#16a085);    color: white;
 backdrop-filter: blur(10px);
   box-shadow: 0 20px 40px rgba(0,0,0,0.25);
   z-index: 1000;
@@ -80,7 +80,7 @@ backdrop-filter: blur(10px);
 
 }
 
-/* ECG Line */
+/* ECG Line---------*/
 .ecg-line {
   position: absolute;
   top: 50%;
@@ -103,7 +103,7 @@ backdrop-filter: blur(10px);
   animation: ecgMove 5s linear infinite;
 }
 
-/* Animation */
+/* Animation --------*/
 @keyframes ecgMove {
   from {
     stroke-dashoffset: 300;
@@ -134,11 +134,6 @@ backdrop-filter: blur(10px);
     font-size: 35px;
     
 }
-
-
-
-
-
 
 
 #part3{
@@ -174,6 +169,12 @@ color: black;
     width: 100%;
     margin-top: -10px;
 }
+
+
+/* HAMBURGER SECTION ------------------------------------------------------------------------------------------------------------- */
+
+
+
 
 .hamburger {
     display: flex;
@@ -212,13 +213,23 @@ color: black;
     transform: rotate(-45deg) translate(7px, -7px);
 }
 
-/* Sidebar Menu Styles */
+/* SidebarSECTION ---------------------------------------------------------------------------------------------------------------------------- */
+.sidebar h2{
+    color:white;
+    text-align:center;
+    padding:15px 0;
+    border-bottom:1px solid #444;
+    font-size: 26px;
+}
+
 .sidebar {
     left: -300px;
     top: 80px;
-    width: 280px;
-    height: calc( 750px);
-background: linear-gradient(135deg, #206da0, #00b4d8);    color: white;
+    width: 300px;
+    height: calc(100vh);
+    background: linear-gradient(180deg,#0d2b49,#081c2f);
+    box-shadow:4px 0 15px rgba(0,0,0,0.2);
+    color: white;
     display: flex;
     flex-direction: column;
     padding-top: 20px;
@@ -227,7 +238,6 @@ background: linear-gradient(135deg, #206da0, #00b4d8);    color: white;
     border-radius: 3px;
     position: fixed;
     border-top-right-radius: 5px;
-
 }
 
 .sidebar.active {
@@ -235,16 +245,29 @@ background: linear-gradient(135deg, #206da0, #00b4d8);    color: white;
 }
 
 .sidebar a {
-    color: white;
-    padding: 15px 20px;
-    text-decoration: none;
-    border-bottom: 1px solid white;
-    font-size: 20px;
-    transition: background-color 0.3s;
+    width:220px;
+    display:block;
+    color:white;
+    padding:14px 25px;
+    text-decoration:none;
+    font-size:16px;
+    margin-top:22px;
+    border-radius:30px;
+    background-color:rgba(255,255,255,0.08);
+    font-weight:bold;
+    margin-left:20px;
+    transition:0.3s;
 }
 
 .sidebar a:hover {
-    background-color: #444;
+    background:#1abc9c;
+    transform:translateX(5px);
+}
+
+/* Sidebar Navigation - Active State */
+.sidebar a.active {
+    background: linear-gradient(135deg, #1abc9c, #16a085) !important;
+    box-shadow: 0 0 15px rgba(26, 188, 156, 0.5) !important;
 }
 
 .scrollbar-container {
@@ -279,7 +302,7 @@ background: linear-gradient(135deg, #206da0, #00b4d8);    color: white;
     transform: scaleX(1.1);
 }
 
-
+/* MAIN SECTION ----------------------------------------------------------------------------------------------------------------------------------------- */
 #mainloginbox{
     height: 400px;
     width: 620px;
@@ -304,6 +327,21 @@ background: linear-gradient(135deg, #206da0, #00b4d8);    color: white;
 
 }
 
+
+
+/* NAV SECTION ------------------------------ */
+.nav-item {
+  position: relative;
+}
+
+.nav-item a {
+  color: black;
+  text-decoration: none;
+  padding: 10px 15px;
+}
+
+
+/* LOGIN SECTION ------------------------------- */
 #loginsection{
     position: absolute;
     top: 50%;
@@ -538,6 +576,18 @@ font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 color: white;
 }
 
+
+
+
+
+/* LAST SECTION -------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+
+
+
+
+
+
 #lastcontainer{
     height: 400px;
     width: 100%;
@@ -708,15 +758,6 @@ color: white;
     
 }
 
-.nav-item {
-  position: relative;
-}
-
-.nav-item a {
-  color: black;
-  text-decoration: none;
-  padding: 10px 15px;
-}
 
 /* Hidden panel */
 .hover-panel {

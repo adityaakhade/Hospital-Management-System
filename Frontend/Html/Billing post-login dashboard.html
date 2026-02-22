@@ -5,21 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Billing Dashboard</title>
     <link rel="stylesheet" href="../CSS/Billing post-login dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    
+
 </head>
 <body>
+
+    <!-- SIDEBAR SECTION ============================================================================================================================== -->
      <div class="sidebar">
   <h2>Abhaya Hospital</h2>
-  <a href="#" onclick="showDashboard(); return false;">🏠 Dashboard</a>
-  <a href="#" onclick="showUsers(); return false;">👥 Users</a>
-  <a href="#" onclick="showDoctors(); return false;">👨‍⚕️ Doctors</a>
-  <a href="#" onclick="showAppointments(); return false;">📅 Appointments</a>
-   <a href="#" onclick="showBilling(); return false;">💳 Billing</a>
-  <a href="#" onclick="showReports(); return false;">📊 Reports</a>
+  <a href="#" onclick="showCreateBill(); return false;" class="active">🧾 Create New Bill</a>
+  <a href="#" onclick="showBillingHistory(); return false;">📜 Billing History</a>
+  <a href="#" onclick="showInvoice(); return false;">🖨 Invoice</a>
 
   <a style="background-color: rgb(228, 11, 11);" href="logout.jsp">➡️ Logout</a>
 </div>
 
 
+<!-- HEADER ======================================================================================================================== -->
 <div class="header">
   <div class="content">
   <h1>Billing Dashboard</h1>
@@ -30,23 +36,371 @@
 </div>
 
 
+<!-- MAIN CONTENT -->
 
 
 
+<div class="main-content">
+
+
+<!-- CREATE NEW BILL CONTENT ................................................................................................... ------------------------------------------------------------------------------------------  -->
+
+
+  <div id="createBillSection" class="active">
+ <div id="heading_content"> <h2>Create New Bill</h2></div>
+   
+
+    <!-- Patient Selection -->
+    <div class="patient-section">
+        <label>Select Patient:</label>
+        <select id="patientSelect">
+            <option value="">-- Select Patient --</option>
+            <option value="P001">P001 - Aditya Akhade</option>
+            <option value="P002">P002 - Sunny Dhumal</option>
+        </select>
+
+        <button onclick="loadCharges()">Load Charges</button>
+    </div>
+
+    <!-- Services Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Service Type</th>
+                <th>Service Name</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody id="billTableBody">
+        </tbody>
+    </table>
+
+    <button class="add-btn" onclick="addManualRow()">+ Add Manual Service</button>
+
+    <!-- Summary -->
+    <div class="summary-box">
+        <p>Subtotal: ₹ <span id="billSubtotal">0</span></p>
+        <p>Discount: ₹ <input type="number" id="billDiscount" value="0" oninput="calculateBill()"></p>
+        <p>GST (%): <input type="number" id="billGST" value="0" oninput="calculateBill()"></p>
+        <h3>Grand Total: ₹ <span id="billGrandTotal">0</span></h3>
+    </div>
+
+
+<!-- QR CODE SECTION ---------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+  <p>Total Amount: ₹<span id="totalAmount">1</span></p>
+
+<p>Payment Status: <span id="paymentStatus" class="pending">Pending</span></p>
+
+<!-- <button onclick="generateQR()">Pay via UPI QR</button> -->
+
+<button class="pay-btn" onclick="generateQR()">Pay via UPI QR</button>
+
+
+<div id="qrContainer" style="display:none;">
+    <div id="qrcode"></div>
+    <button onclick="markAsPaid()">I Have Paid</button>
+</div>
+
+<input type="text" id="txnId" placeholder="Enter UPI Transaction ID">
 
 
 
+    <div class="action-buttons">
+    <button class="cancel-btn" onclick="cancelBill()">Cancel</button>
+    <button class="generate-btn" onclick="generateBill()">Generate Bill</button>
+</div>
+
+
+</div>
+
+  
+<!-- BILLING HISTORY SECTION ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------>
+<!-- Billing History Section -->
+<div id="billingHistorySection" class="billing-section">
+
+    <h2 id="Billing_Section_title">Billing History</h2>
+
+    <!-- Revenue Summary -->
+<div class="summary-container">
+
+    <div class="summary-card total-card">
+        <h3>Total Revenue</h3>
+        <p id="totalRevenue">₹ 0</p>
+    </div>
+
+    <div class="summary-card paid-card">
+        <h3>Paid Amount</h3>
+        <p id="paidRevenue">₹ 0</p>
+    </div>
+
+    <div class="summary-card unpaid-card">
+        <h3>Unpaid Amount</h3>
+        <p id="unpaidRevenue">₹ 0</p>
+    </div>
+
+</div>
+
+
+    <!-- Search Bar -->
+      <div class="filter-container">
+
+    <input type="text" id="searchInput" placeholder="Search by Patient Name..." class="search-box">
+
+    <select id="statusFilter" class="status-filter">
+        <option value="all">All</option>
+        <option value="paid">Paid</option>
+        <option value="unpaid">Unpaid</option>
+    </select>
+
+</div>
+
+    <table class="billing-table">
+        <thead>
+            <tr>
+                <th>Bill ID</th>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Total (₹)</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="billingTableBody">
+
+            <tr>
+                <td>BILL1771425087078</td>
+                <td class="patient-name">P001 - Aditya Akhade</td>
+                <td>18/02/2026</td>
+                <td>0</td>
+                <td><span class="status unpaid">Unpaid</span></td>
+                <td>
+                    <button class="pay-btn">Mark Paid</button>
+                    <button class="delete-btn">Delete</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>BILL1771426093182</td>
+                <td class="patient-name">P001 - Aditya Akhade</td>
+                <td>18/02/2026</td>
+                <td>130.00</td>
+                <td><span class="status paid">Paid</span></td>
+                <td>
+                    <button class="delete-btn">Delete</button>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+</div>
+
+<!-- invoice section ---------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+<div id="invoiceSection" class="billing-section">
+    <h2 id="Invoice_Section_title">Invoice</h2>
+<div class="invoice-container">
+    <div class="invoice-header">
+        <div class="hospital-info">
+            <h1>ABHAYA HOSPITAL</h1>
+            <p>A/p Magarpatta HAdapsar, near Magarpatta City, Pune 412202 </p>
+            <p>Contact: +91 7719840410</p>
+        </div>
+        <div class="invoice-meta">
+            <h2 class="status-paid">INVOICE</h2>
+            <p><strong>No:</strong> #INV-2024-001</p>
+            <p><strong>Date:</strong> 18/02/2026</p>
+        </div>
+    </div>
+
+    <div class="details-grid">
+        <div class="detail-box">
+            <span>PATIENT DETAILS</span>
+            <p><strong>Aditya Akhade</strong></p>
+            <p>ID: ABH-9921</p>
+            <p>Age/Sex: 23 / Male</p>
+        </div>
+        <div class="detail-box">
+            <span>CLINICAL INFO</span>
+            <p><strong>Dr. Sunny Dhumal</strong></p>
+            <p>Dept: General Medicine</p>
+            <p>Room: 302-B</p>
+        </div>
+    </div>
 
 
 
+<div class="manual-entry-form">
+    <h3>Add New Item</h3>
+    <div class="input-group">
+        <input type="text" id="item-desc" placeholder="Description (e.g. Lab Test)">
+        <input type="number" id="item-qty" placeholder="Qty" min="1">
+        <input type="number" id="item-price" placeholder="Price (₹)">
+        <button onclick="addNewItem()" class="btn-add">Add to invoice</button>
+    </div>
+</div>
 
 
+    <table class="invoice-table">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+                <th class="print-hide">Action</th>
+            </tr>
+        </thead>
+        <tbody id="invoice-items">
+            </tbody>
+    </table>
 
+    <div class="invoice-summary">
+        <div class="summary-row">
+            <span>Subtotal:</span>
+            <span id="subtotal">₹0.00</span>
+        </div>
+        <div class="summary-row">
+            <span>Tax (5%):</span>
+            <span id="tax">₹0.00</span>
+        </div>
+        <div class="summary-row grand-total">
+            <span>Grand Total:</span>
+            <span id="grand-total">₹0.00</span>
+        </div>    
+</div>
+    </div>
 
+    <div class="invoice-actions">
+        <button onclick="printInvoice()" class="btn-print print-hide">Print Invoice</button>
+        <button id="downloadBtn" onclick="downloadPDF(this)" class="btn-download">Download PDF</button>
+    </div>
+</div>
 
+</div>
 
 
 
     <script src="../Javascript/Billing post-dashboard.js"></script>
+
+    <script>function generateBill() {
+    const patientSelect = document.getElementById("patientSelect");
+    const patientName = patientSelect.options[patientSelect.selectedIndex].text;
+
+    if (patientSelect.value === "") {
+        alert("Please select a patient");
+        return;
+    }
+
+    const subtotal = document.getElementById("billSubtotal").innerText;
+    const discount = document.getElementById("billDiscount").value;
+    const gst = document.getElementById("billGST").value;
+    const grandTotal = document.getElementById("billGrandTotal").innerText;
+
+    // Create Bill Object
+    const bill = {
+        id: "BILL" + Date.now(),
+        patient: patientName,
+        date: new Date().toLocaleDateString(),
+        subtotal: subtotal,
+        discount: discount,
+        gst: gst,
+        total: grandTotal
+    };
+
+    // Get existing bills
+    let bills = JSON.parse(localStorage.getItem("bills")) || [];
+
+    // Add new bill
+    bills.push(bill);
+
+    // Save back to localStorage
+    localStorage.setItem("bills", JSON.stringify(bills));
+
+    alert("Bill Generated Successfully!");
+
+}
+
+// 🔎 Search Filter
+// 🔁 Calculate Revenue
+function calculateRevenue() {
+
+    let rows = document.querySelectorAll("#billingTableBody tr");
+
+    let total = 0;
+    let paid = 0;
+    let unpaid = 0;
+
+    rows.forEach(row => {
+
+        let amount = parseFloat(row.cells[3].innerText) || 0;
+        let status = row.querySelector(".status").innerText.toLowerCase();
+
+        total += amount;
+
+        if (status === "paid") {
+            paid += amount;
+        } else {
+            unpaid += amount;
+        }
+    });
+
+    document.getElementById("totalRevenue").innerText = "₹ " + total.toFixed(2);
+    document.getElementById("paidRevenue").innerText = "₹ " + paid.toFixed(2);
+    document.getElementById("unpaidRevenue").innerText = "₹ " + unpaid.toFixed(2);
+}
+
+
+// 🔎 Search + Status Filter Combined
+function filterBills() {
+
+    let searchValue = document.getElementById("searchInput").value.toLowerCase();
+    let statusValue = document.getElementById("statusFilter").value;
+
+    let rows = document.querySelectorAll("#billingTableBody tr");
+
+    rows.forEach(row => {
+
+        let patientName = row.querySelector(".patient-name").innerText.toLowerCase();
+        let status = row.querySelector(".status").innerText.toLowerCase();
+
+        let matchesSearch = patientName.includes(searchValue);
+        let matchesStatus = (statusValue === "all" || status === statusValue);
+
+        row.style.display = (matchesSearch && matchesStatus) ? "" : "none";
+    });
+
+}
+
+
+// 🎯 Event Listeners
+document.getElementById("searchInput").addEventListener("keyup", filterBills);
+document.getElementById("statusFilter").addEventListener("change", filterBills);
+
+
+// ✅ Mark Paid
+document.addEventListener("click", function(e) {
+
+    if (e.target.classList.contains("pay-btn")) {
+
+        let row = e.target.closest("tr");
+        let statusCell = row.querySelector(".status");
+
+        statusCell.innerText = "Paid";
+        statusCell.classList.remove("unpaid");
+        statusCell.classList.add("paid");
+
+        e.target.remove();
+
+        calculateRevenue(); // update summary
+    }
+
+});
+
+
+// 🚀 Run on Page Load
+calculateRevenue();</script>
 </body>
 </html>

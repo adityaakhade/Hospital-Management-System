@@ -2,6 +2,11 @@ body{
   margin:0;
   font-family:Arial;
 }
+
+
+
+/* SIDEBAR CONTENT---------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
 .sidebar h2{
   color:white;
   text-align:center;
@@ -38,13 +43,32 @@ body{
   background:#1abc9c;
   transform:translateX(5px);
 }
+
+
+.sidebar a{
+  transition:0.3s;
+}
+
+.sidebar a:hover{
+  background:#1abc9c;
+  transform:translateY(5px);
+}
+
+.sidebar a.active {
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+  box-shadow: 0 0 20px rgba(26, 188, 156, 0.7);
+}
+
+
+
+
 .content{
   margin-left:230px;
   padding:20px;
 }
 
 
-
+/* HEADER--------------------------------------------------------------------------------------------------------------------------------- */
 .header{
   height:82px;
   background:linear-gradient(135deg,#1abc9c,#16a085);
@@ -78,7 +102,7 @@ body{
   font-family:'Times New Roman', Times, serif;
 }
 
-
+/* MAIN CONTENT------------------------------------------------------------------------------------------------------------------------------------------------------ */
 
 
 .main-content{
@@ -121,7 +145,7 @@ body{
   margin-top:5px;
 }
 
-/* DASHBOARD CONTENT  */
+/* DASHBOARD CONTENT-----------------------------------------------------------------------------------------------------------------------------  */
 
 
 #dashboardContent >h2{
@@ -140,7 +164,7 @@ body{
 
 
 
-/* Appointments table */
+/* Appointments table ------------------------------------------------------------------------------------------------------------------------------------*/
 .appt-table{
   width:100%;
   border-collapse:collapse;
@@ -197,7 +221,7 @@ body{
 
 
 
-/* Billing Table */
+/* Billing Table--------------------------------------------------------------------------------------------------------------------------------- */
 .billing-table{
   width:100%;
   border-collapse:collapse;
@@ -222,6 +246,8 @@ body{
 .billing-table tr:hover{
   background:#f9f9f9;
 }
+
+/* BUTTONS ----------------- */
 
 .view-btn {
   background-color: #3498db;
@@ -273,6 +299,9 @@ body{
   border: solid black 1px;
 }
 
+
+
+/* REPORT SECTION ------------------------------------------------------------------------------------------------------------------------------------------- */
 
 /* REPORTS TABLE  */
 

@@ -1,4 +1,6 @@
 
+// DASHBOARD SECTION ===========================================================================================================================================
+
 function showDoctorDashboard() {
   document.getElementById("doctorDashboardContent").style.display = "block";
   document.getElementById("doctorAppointmentsContent").style.display = "none";
@@ -6,9 +8,6 @@ function showDoctorDashboard() {
   document.getElementById("prescriptionContent").style.display = "none";
   document.getElementById("prescriptionListContent").style.display = "none";
   document.getElementById("doctorProfileContent").style.display =" none"
-
-
-
 
 
   loadDoctorCharts();
@@ -68,7 +67,7 @@ function loadDoctorCharts() {
 
 
 
-// APPOINTMENTS CONTENT  
+// APPOINTMENTS CONTENT  ==============================================================================================================================================================================
 
 function showAppointments() {
   document.getElementById("doctorDashboardContent").style.display = "none";
@@ -86,7 +85,7 @@ function showAppointments() {
 
 
 
-// PRESCRIPTION CONTENT 
+// PRESCRIPTION CONTENT ====================================================================================================================================================================================================
 
 
 function showPrescriptions() {
@@ -125,7 +124,7 @@ function removeRow(button) {
 
 
 
-// PRESCRIPTION LIST CONTENT 
+// PRESCRIPTION LIST CONTENT =============================================================================================================================================================================================================
 
 
 
@@ -145,7 +144,7 @@ function showPrescriptionList() {
 
 
 
-// PATIENT HISTORY CONTENT 
+// PATIENT HISTORY CONTENT ========================================================================================================================================================================================================================================================
 
 function showPatientHistory() {
 
@@ -159,7 +158,7 @@ function showPatientHistory() {
 
 }
 
-
+// PROFILE CONTENT ======================================================================================================================================================================================================================================================================================
 function showProfile() {
   document.getElementById("doctorDashboardContent").style.display = "none";
   document.getElementById("doctorAppointmentsContent").style.display = "none";
@@ -168,3 +167,27 @@ function showProfile() {
   document.getElementById("prescriptionListContent").style.display = "none";
   document.getElementById("doctorProfileContent").style.display =" block"
 }
+
+
+
+
+// SIDEBAR SECTION ============================================================================
+function setActive(clickedLink) {
+
+    const sidebar = clickedLink.closest(".sidebar");
+    const links = sidebar.querySelectorAll("a");
+
+    links.forEach(link => link.classList.remove("active"));
+
+    clickedLink.classList.add("active");
+}
+
+// If Doctor Dashboard should be active by default: 
+document.addEventListener("DOMContentLoaded", function() {
+    const firstLink = document.querySelector(".sidebar a");
+    if (firstLink) {
+        firstLink.classList.add("active");
+    }
+});
+
+

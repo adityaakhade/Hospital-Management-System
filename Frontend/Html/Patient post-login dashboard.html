@@ -5,20 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Patient Dashboard</title>
     <link rel="stylesheet" href="../CSS/Patient post-login dashboard.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 </head>
 <body>
+
+
+
+
+  <!-- SIDEBAR=======================================================================================================================================================================================  -->
      <div class="sidebar">
   <h2>Abhaya Hospital</h2>
-<a href="#" onclick="showPatientDashboard(); return false;">🏠 Dashboard</a>
-<a href="#" onclick="showBookAppointment(); return false;">📅 Book Appointment</a>
-<a href="#" onclick="showMyAppointments(); return false;">📋 My Appointments</a>
-<a href="#" onclick="showMyPrescriptions(); return false;">💊 My Prescriptions</a>
-<a href="#" onclick="showPatientProfile(); return false;">👤 Profile</a>
+<a href="#" onclick="showPatientDashboard(); setActive(this); return false;">🏠 Dashboard</a>
+
+<a href="#" onclick="showBookAppointment(); setActive(this); return false;">📅 Book Appointment</a>
+
+<a href="#" onclick="showMyAppointments(); setActive(this); return false;">📋 My Appointments</a>
+
+<a href="#" onclick="showMyPrescriptions(); setActive(this); return false;">💊 My Prescriptions</a>
+
+<a href="#" onclick="showPatientProfile(); setActive(this); return false;">👤 Profile</a>
+
 
   <a style="background-color: rgb(228, 11, 11);" href="logout.jsp">➡️ Logout</a>
 </div>
 
-
+<!-- HEADER =========================================================================================================================================== -->
 <div class="header">
   <div class="content">
   <h1>Patient Dashboard</h1>
@@ -29,11 +41,11 @@
 </div> 
 
 
-<!-- MAIN SECTION  -->
+<!-- MAIN SECTION ================================================================================================================================================================================================================= -->
 
 <div class="main-content">
 
-  <!-- PATIENT DASHBOARD CONTENT   -->
+  <!-- PATIENT DASHBOARD CONTENT =====================================================================  -->
 
 <div id="patientDashboardContent">
 
@@ -77,7 +89,7 @@
 
 </div>
 
-<!-- BOOK APPOINTMENT CONTENT -->
+<!-- BOOK APPOINTMENT CONTENT ========================================================================================-->
 <div id="bookAppointmentContent" style="display:none;">
 
   <h2 >Book Appointment</h2>
@@ -125,12 +137,52 @@
       Confirm Appointment
     </button>
 
+  <!-- QR CODE SECTION================================================================================== -- -->
+
+
+<div id="appointmentPaymentSection" class="qr-card">
+
+    <h3 class="qr-title">
+        Appointment Fee: ₹<span id="appointmentAmount">1</span>
+    </h3>
+
+    <p class="payment-status">
+        Status: 
+        <span id="appointmentPaymentStatus" class="pending">Pending</span>
+    </p>
+
+    <button id="appointmentPayBtn" class="qr-pay-btn" onclick="generateAppointmentQR()">
+        Pay Appointment Fee
+    </button>
+
+    <div id="appointmentQRContainer" class="qr-container">
+
+        <div class="qr-box">
+            <div id="appointmentQRCode"></div>
+        </div>
+
+        <input type="text" id="appointmentTxnId"
+               class="qr-input"
+               placeholder="Enter UPI Transaction ID">
+
+        <button onclick="confirmAppointmentPayment()" class="qr-confirm-btn">
+            Confirm Payment
+        </button>
+
+    </div>
+
+</div>
+
+
+
+
+
   </div>
 
 </div>
 
 
-<!-- MY APPOINTMENTS -->
+<!-- MY APPOINTMENTS======================================================================================================================================================================================================================= -->
 <div id="myAppointmentsContent" style="display:none;">
 
   <h2 >My Appointments</h2>
@@ -182,7 +234,7 @@
 
 
 
-<!-- MY PRESCRIPTIONS -->
+<!-- MY PRESCRIPTIONS =====================================================================================================================================================================================================-->
 <div id="myPrescriptionsContent" style="display:none;">
 
   <h2>My Prescriptions</h2>
@@ -224,7 +276,7 @@
 
 
 
-<!-- PROFILE PAGE -->
+<!-- PROFILE PAGE ============================================================================================================================================================================================================================================-->
 <div id="profileContent" style="display:none;">
 
   <h2>My Profile</h2>

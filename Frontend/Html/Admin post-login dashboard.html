@@ -9,20 +9,27 @@
 
 </head>
 <body>
-
+<!-- SIDEBAR -----------------------------------------============================================================================================================================== -->
     <div class="sidebar">
   <h2>Abhaya Hospital</h2>
-  <a href="#" onclick="showDashboard(); return false;">🏠 Dashboard</a>
-  <a href="#" onclick="showUsers(); return false;">👥 Users</a>
-  <a href="#" onclick="showDoctors(); return false;">👨‍⚕️ Doctors</a>
-  <a href="#" onclick="showAppointments(); return false;">📅 Appointments</a>
-   <a href="#" onclick="showBilling(); return false;">💳 Billing</a>
-  <a href="#" onclick="showReports(); return false;">📊 Reports</a>
+ <a href="#" onclick="showDashboard(); setActive(this); return false;">🏠 Dashboard</a>
+
+<a href="#" onclick="showUsers(); setActive(this); return false;">👥 Users</a>
+
+<a href="#" onclick="showDoctors(); setActive(this); return false;">👨‍⚕️ Doctors</a>
+
+<a href="#" onclick="showAppointments(); setActive(this); return false;">📅 Appointments</a>
+
+<a href="#" onclick="showBilling(); setActive(this); return false;">💳 Billing</a>
+
+<a href="#" onclick="showReports(); setActive(this); return false;">📊 Reports</a>
 
   <a style="background-color: rgb(228, 11, 11);" href="logout.jsp">➡️ Logout</a>
 </div>
 
 
+
+<!-- HEADER  ============================================================================================================================================================================ -->
 <div class="header">
   <div class="content">
   <h1>Admin Dashboard</h1>
@@ -34,7 +41,7 @@
 
 <div class="main-content">
 
-  <!-- DASHBOARD CONTENT -->
+  <!-- DASHBOARD CONTENT ======================================================================================================================================================-->
   <div id="dashboardContent">
 
     <h2>Dashboard</h2>
@@ -67,7 +74,7 @@
 
   </div>
 
-  <!-- APPOINTMENTS CONTENT -->
+  <!-- APPOINTMENTS CONTENT ===================================================================================================================================-->
     <div id="appointmentsContent" style="display:none;">
 
     <h2>Appointments</h2>
@@ -123,7 +130,7 @@
 
 
 
-<!-- BILLING CONTENT -->
+<!-- BILLING CONTENT =================================================================================================================================================================================================-->
 <div id="billingContent" style="display:none;">
 
   <h2>Billing</h2>
@@ -188,7 +195,7 @@
 
 
 
-<!-- REPORTS CONTENT -->
+<!-- REPORTS CONTENT =========================================================================================================================================================================================================-->
 <div id="reportsContent" style="display:none;">
 
   <h2>Reports</h2>
@@ -247,7 +254,7 @@
 
 </div>
 
-<!-- USERS CONTENT -->
+<!-- USERS CONTENT=========================================================================================================================================================================== -->
 <div id="usersContent" style="display:none;">
 
   <div id="usersContent2"    style="display:flex; justify-content:space-between; align-items:center;">
@@ -317,7 +324,7 @@
   </div>
 </div>
 
-<!-- DOCTORS CONTENT -->
+<!-- DOCTORS CONTENT ============================================================================================================================================================================================================================-->
 
 <div id="doctorsContent" style="display:none;">
 
@@ -374,7 +381,10 @@
 
 
 
-    <script src="../Javascript/Admin post-login dashboard.js"></script>
+    <script src="../Javascript/Admin post-login dashboard.js">     </script>
+
+    
+  </script>
 </body> 
 </html>
 

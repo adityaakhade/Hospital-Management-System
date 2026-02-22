@@ -1,3 +1,7 @@
+
+
+// APPOINTMENT SECTION --------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 function showAppointments(){
   document.getElementById("dashboardContent").style.display = "none";
   document.getElementById("appointmentsContent").style.display = "block";
@@ -5,11 +9,9 @@ function showAppointments(){
   document.getElementById("reportsContent").style.display = "none";
   document.getElementById("usersContent").style.display = "none";
   document.getElementById("doctorsContent").style.display="none";
-
-
-
 }
 
+// DASHBOARD SECTION -----------------------------------------------------------------------------------------------------------------------------------------------------------
 function showDashboard() {
   document.getElementById("dashboardContent").style.display = "block";
   document.getElementById("appointmentsContent").style.display = "none";
@@ -17,11 +19,10 @@ function showDashboard() {
   document.getElementById("reportsContent").style.display = "none";
   document.getElementById("usersContent").style.display = "none";
   document.getElementById("doctorsContent").style.display="none";
-
-
-
 }
 
+
+// BILLING SECTION ==========================================================================================================================================================
 
 function showBilling() {
   document.getElementById("dashboardContent").style.display = "none";
@@ -34,7 +35,7 @@ function showBilling() {
 
 }
 
-// REPORTS SECTION   
+// REPORTS SECTION =============================================================================================================================================================================  
 function showReports() {
   document.getElementById("dashboardContent").style.display = "none";
   document.getElementById("appointmentsContent").style.display = "none";
@@ -57,7 +58,7 @@ function showReports() {
 //   loadReportsCharts();
 // }
 
-
+//  LOAD REPORTS =========================================================================
 function loadReportsCharts(){
 
   // Bar Chart – Appointments
@@ -95,6 +96,8 @@ function loadReportsCharts(){
 //   usersContent.style.display="block";
 // }
 
+
+// USERS ========================================================================================================================== 
 function showUsers() { 
   document.getElementById("dashboardContent").style.display = "none";
   document.getElementById("appointmentsContent").style.display = "none";
@@ -125,7 +128,7 @@ function closeUserModal(){
 //   doctorsContent.style.display="block";
 // }
 
-
+// DOCTORS SECTION ============================================================================================================================================================== 
 function showDoctors(){
   document.getElementById("dashboardContent").style.display="none";
   document.getElementById("usersContent").style.display="none";
@@ -134,3 +137,25 @@ function showDoctors(){
   document.getElementById("reportsContent").style.display="none";
   document.getElementById("doctorsContent").style.display="block";
 }
+
+
+
+// SIDEBAR LINKS ============================================================================================================================================
+
+function setActive(clickedLink) {
+
+    // Remove active from all sidebar links
+    const links = document.querySelectorAll(".sidebar a");
+    links.forEach(link => link.classList.remove("active"));
+
+    // Add active to clicked one
+    clickedLink.classList.add("active");
+}
+
+
+document.addEventListener("DOMContentLoaded", function() {
+    const firstRole = document.querySelector(".sidebar a");
+    if (firstRole) {
+        firstRole.classList.add("active");
+    }
+});

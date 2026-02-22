@@ -3,24 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Pharmacy Dashboard</title>
     <link rel="stylesheet" href="../CSS/Pharmacy post-login dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+
+
 </head>
 <body>
+
+    <!-- SIDEBAR ======================================================================================================================================= -->
     <div class="sidebar">
   <h2>Abhaya Hospital</h2>
-  <a href="#" onclick="showPharmacyDashboard(); return false;">🏠 Dashboard</a>
-  <a href="#" onclick="showPrescritions(); return false;">📋 Prescriptions</a>
-  <a href="#" onclick="showDispensed(); return false;">✅ Dispensed</a>
-  <a href="#" onclick="showInventory(); return false;">📦 Inventory</a>
-  <a href="#" onclick="showBilling(); return false;">💰 Billing</a>
-  <a href="#" onclick="showreports(); return false;">📊 Reports</a>
+ <a href="#" onclick="showPharmacyDashboard(); setActive(this); return false;">🏠 Dashboard</a>
+
+<a href="#" onclick="showPrescritions(); setActive(this); return false;">📋 Prescriptions</a>
+
+<a href="#" onclick="showDispensed(); setActive(this); return false;">✅ Dispensed</a>
+
+<a href="#" onclick="showInventory(); setActive(this); return false;">📦 Inventory</a>
+
+<a href="#" onclick="showBilling(); setActive(this); return false;">💰 Billing</a>
+
+<a href="#" onclick="showreports(); setActive(this); return false;">📊 Reports</a>
 
 
   <a style="background-color: rgb(228, 11, 11);" href="logout.jsp">➡️ Logout</a>
 </div>
 
-
+<!-- HEADER ======================================================================================================================================= -->
 <div class="header">
   <div class="content">
   <h2 style="color: white;">Pharmacy Dashboard</h2>
@@ -41,7 +53,7 @@
    
 
 <!-- DASHBOARD CONTENT .....................................................................................................-->
-    <div id="DashboardContent" style="display:block;">
+    <!-- <div id="DashboardContent" style="display:block;">
 
   <heading id="headingcontent">
         <h2>Pharmacy Dashboard</h2>
@@ -101,7 +113,37 @@
     <div class="chart-container">
         <canvas id="salesChart"></canvas>
     </div>
+    </div> -->
+
+    <!-- ================= PHARMACY DASHBOARD ================= -->
+<div id="DashboardContent" class="page active">
+
+  <h2 id="PHARMACYDASHBOARD">Pharmacy Dashboard</h2>
+
+  <!-- 1️⃣ SALES OVERVIEW -->
+  <div class="card chart-card">
+    <h3>Sales Overview</h3>
+    <canvas id="salesChart"></canvas>
+  </div>
+
+  <!-- 2️⃣ LOWER CHARTS ROW -->
+  <div class="dashboard-row">
+
+    <!-- Prescription Status -->
+    <div class="card chart-card">
+      <h3>Prescription Status</h3>
+      <canvas id="prescriptionChart"></canvas>
     </div>
+
+    <!-- Stock Status -->
+    <div class="card chart-card">
+      <h3>Stock Status</h3>
+      <canvas id="stockChart"></canvas>
+    </div>
+
+  </div>
+
+</div>
 
 
 
@@ -110,7 +152,7 @@
 
 
 
-    <div id="PrescriptionContent" style="display:none;">
+    <div id="PrescriptionContent" class="page">
 
 
 
@@ -308,7 +350,7 @@
 
 <!-- DISPENSED PRESCRIPTIONS SECTION .....................................................................................................-->
 
-<div id="DispensedContent" style="display:none;">
+<div id="DispensedContent" class="page">
 
     <div id="page-title">
         <h2>Dispensed </h2>
@@ -378,11 +420,9 @@
 
 </div>
 
-
-
 <!-- INVENTORY SECTION .....................................................................................................-->
 
-<div id="inventorySection" style="display:none;"> 
+<div id="inventorySection" class="page"> 
 
     <div id="inventoryTitle">
         <h2>Inventory Management</h2>
@@ -612,11 +652,6 @@
 </div>
 
 
-
-
-
-
-
 <!-- PHARMACY BILLING SECTION .....................................................................................................-->
 <div id="billingPage" class="page">
 
@@ -712,6 +747,49 @@
     </div>
   </div>
 
+
+
+
+<!-- QR CODE SECTION ------------------------------------------------------------------------- -->
+
+
+<select id="paymentMethod" onchange="handlePaymentMethod()">
+    <option value="Cash">Cash</option>
+    <option value="UPI">UPI</option>
+</select>
+
+<!-- 
+<div id="pharmacyQRSection" style="display:none; margin-top:20px;">
+
+    <h3>Scan & Pay via UPI</h3>
+
+    <div id="pharmacyQRCode"></div>
+
+    <input type="text" id="pharmacyTxnId" placeholder="Enter UPI Transaction ID">
+
+    <button onclick="confirmPharmacyPayment()">Confirm Payment</button>
+
+</div> -->
+
+<div id="pharmacyQRSection" class="qr-card">
+
+    <h3 class="qr-title">Scan & Pay via UPI</h3>
+
+    <div class="qr-box">
+        <div id="pharmacyQRCode"></div>
+    </div>
+
+    <input type="text" id="pharmacyTxnId" placeholder="Enter UPI Transaction ID" class="qr-input">
+
+    <button onclick="confirmPharmacyPayment()" class="qr-confirm-btn">
+        Confirm Payment
+    </button>
+
+</div>
+
+
+
+
   <!-- 5️ Action Buttons -->
   <div id="billingActions">
     <button id="cancelBill">Cancel</button>
@@ -720,32 +798,180 @@
 
 </div>
 
+<!-- ================= REPORTS PAGE ================= -->
+<div id="reportsPage" class="page">
 
+  <!-- 1️⃣ Page Header -->
+  <div id="reports-header">
+    <h2>Pharmacy Reports</h2>
+  </div>
+
+  <!-- 2️⃣ Summary Cards -->
+  <div class="summary-cards">
+
+    <div class="report-card">
+      <h4>Total Sales</h4>
+      <p id="totalSales">₹0</p>
+    </div>
+
+    <div class="report-card">
+      <h4>Total Bills</h4>
+      <p id="totalBills">0</p>
+    </div>
+
+    <div class="report-card">
+      <h4>Today's Sales</h4>
+      <p id="todaySales">₹0</p>
+    </div>
+
+    <div class="report-card">
+      <h4>Low Stock Items</h4>
+      <p id="lowStockCount">0</p>
+    </div>
+
+  </div>
+
+  <!-- 3️⃣ Sales History -->
+  <div class="card">
+    <h3>Sales History</h3>
+    <table id="salesTable">
+      <thead>
+        <tr>
+          <th>Bill ID</th>
+          <th>Patient Name</th>
+          <th>Date</th>
+          <th>Payment Mode</th>
+          <th>Total Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tbody id="salesTableBody">
+  <tr>
+    <td colspan="5" class="empty-state">
+      No billing records available
+    </td>
+  </tr>
+</tbody>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 4️⃣ Inventory Status -->
+  <div class="card">
+    <h3>Inventory Status</h3>
+    <table id="inventoryStatusTable">
+      <thead>
+        <tr>
+          <th>Medicine</th>
+          <th>Current Stock</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <td><span class="badge normal">Normal</span></td>
+<td><span class="badge low">Low</span></td>
+<td><span class="badge critical">Critical</span></td>
+
+      </tbody>
+    </table>
+  </div>
 
 </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+</div>
     <script src="../Javascript/Pharmacy post-login.js"></script>
+
+    
+    <canvas id="salesChart"></canvas>
+<script>
+const ctx = document.getElementById('salesChart').getContext('2d');
+
+const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+gradient.addColorStop(0, "rgba(0, 200, 255, 0.5)");
+gradient.addColorStop(1, "rgba(0, 200, 255, 0)");
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ["Today", "This Week", "This Month", "Month"],
+        datasets: [{
+            data: [500, 1200, 4000, 8000], // dynamic billing data
+            borderColor: "#00d4ff",
+            backgroundColor: gradient,
+            fill: true,
+            tension: 0.4,
+            pointRadius: 0
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false }},
+        scales: {
+            x: {
+                ticks: { color: "#fff" },
+                grid: { color: "rgba(255,255,255,0.08)" }
+            },
+            y: {
+                ticks: { color: "#fff" },
+                grid: { color: "rgba(255,255,255,0.08)" }
+            }
+        }
+    }
+});
+</script>
+<canvas id="prescriptionChart"></canvas>
+<script>
+new Chart(document.getElementById("prescriptionChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["Completed", "Pending"],
+        datasets: [{
+            data: [53, 47], // dynamic prescription data
+            backgroundColor: ["#0f2a5c", "#ff2d75"],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        cutout: "70%",
+        plugins: {
+            legend: {
+                labels: { color: "#fff" }
+            }
+        }
+    }
+});
+</script>
+<canvas id="stockChart"></canvas>
+<script>
+new Chart(document.getElementById("stockChart"), {
+    type: "bar",
+    data: {
+        labels: ["Normal", "Low Stock", "Critical"],
+        datasets: [{
+            data: [35, 25, 45], // dynamic inventory data
+            backgroundColor: [
+                "#00c896",
+                "#ff9f43",
+                "#ff4d4f"
+            ],
+            borderRadius: 10
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false }},
+        scales: {
+            x: {
+                ticks: { color: "#fff" },
+                grid: { color: "rgba(255,255,255,0.08)" }
+            },
+            y: {
+                ticks: { color: "#fff" },
+                grid: { color: "rgba(255,255,255,0.08)" }
+            }
+        }
+    }
+});
+</script>
+
 </body>
 </html>

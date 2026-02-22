@@ -1,10 +1,12 @@
-// Function to select role and redirect
+// Function to select role and redirect========================================================
 function selectRole(role) {
     localStorage.setItem('selectedRole', role);
     window.location.href = 'Loginpage.html';
 }
 
-// Toggle hamburger menu and sidebar
+// Toggle hamburger menu and sidebar====================================================================================
+// for making the hamburger cross 
+
 function toggleMenu() {
     const sidebar = document.getElementById('sidebar');
     const hamburger = document.querySelector('.hamburger');

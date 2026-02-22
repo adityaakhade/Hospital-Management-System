@@ -9,20 +9,27 @@
 
 </head>
 <body>
+
+  <!-- SIDEBAR ================================================================================================================================================================= -->
      <div class="sidebar">
   <h2>Abhaya Hospital</h2>
-  <a href="#" onclick="showDoctorDashboard(); return false;">🏠 Dashboard</a>
-  <a href="#" onclick="showAppointments(); return false;">📅 Today’s Appointments</a>
-  <a href="#" onclick="showPrescriptions(); return false;">💊 Prescriptions</a>
-  <a href="#" onclick="showPrescriptionList()">📋 All Prescriptions</a>
+<a href="#" onclick="showDoctorDashboard(); setActive(this); return false;">🏠 Dashboard</a> 
 
-  <a href="#" onclick="showPatientHistory(); return false;">📜 Patient History</a>
-   <a href="#" onclick="showProfile(); return false;">👤 Profile</a>
+<a href="#" onclick="showAppointments(); setActive(this); return false;">📅 Today’s Appointments</a>
+
+<a href="#" onclick="showPrescriptions(); setActive(this); return false;">💊 Prescriptions</a>
+
+<a href="#" onclick="showPrescriptionList(); setActive(this); return false;">📋 All Prescriptions</a>
+
+<a href="#" onclick="showPatientHistory(); setActive(this); return false;">📜 Patient History</a>
+
+<a href="#" onclick="showProfile(); setActive(this); return false;">👤 Profile</a>
+
 
   <a style="background-color: rgb(228, 11, 11);" href="logout.jsp">➡️ Logout</a>
 </div>
 
-
+<!-- HEADER ================================================================================================================================== -->
 <div class="header">
   <div class="content">
   <h1>Doctor's  Dashboard</h1>
@@ -39,7 +46,7 @@
 
 <div class="main-content">
 
-    <!-- DOCTORS DASHBOARD CONTENT -->
+    <!-- DOCTORS DASHBOARD CONTENT ====================================================================================================================================-->
 
 <div id="doctorDashboardContent">
 
@@ -105,7 +112,7 @@
 
 
 
-<!-- TODAY APPOINTMENTS CONTENT -->
+<!-- TODAY APPOINTMENTS CONTENT =============================================================================================================-->
 <div id="doctorAppointmentsContent" style="display:none;">
           
     <h2>Today's Appointments</h2>
@@ -154,7 +161,7 @@
 
 
 
-<!-- PRESCRIPTION CONTENT -->
+<!-- PRESCRIPTION CONTENT============================================================================================================================================================== -->
 
 <div id="prescriptionContent" style="display:none;">
 
@@ -227,7 +234,7 @@
 
 
 
-<!-- prescription history  -->
+<!-- prescription history =============================================================================================================================================================================== -->
 
 <div id="prescriptionListContent" style="display:none;">
 
@@ -270,7 +277,7 @@
 
 
 
-<!-- PATIENT HISTORY CONTENT  -->
+<!-- PATIENT HISTORY CONTENT  ========================================================================================================================================================================================================-->
 
 <div id="patientHistoryContent" style="display:none;">
 
@@ -327,7 +334,7 @@
 </div>
 
 
-<!-- DOCTORS PROFILE CONTENT  -->
+<!-- DOCTORS PROFILE CONTENT  ===================================================================================================================================================================================================================================-->
 
 <div id="doctorProfileContent" class="content-section">
 

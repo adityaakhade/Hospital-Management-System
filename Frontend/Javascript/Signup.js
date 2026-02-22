@@ -6,6 +6,7 @@ function selectRole(role) {
     window.location.href = 'Loginpage.html';
 }
 
+
 // Password toggle functionality
 document.addEventListener('DOMContentLoaded', function() {
     // Get selected role from localStorage
@@ -112,10 +113,18 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+
+
 // Toggle menu functionality
+
+
+
+// for making the hamburger cross 
 function toggleMenu() {
     const sidebar = document.getElementById('sidebar');
+    const hamburger = document.querySelector('.hamburger');
     sidebar.classList.toggle('active');
+    hamburger.classList.toggle('active');
 }
 
 function callHospital() {
